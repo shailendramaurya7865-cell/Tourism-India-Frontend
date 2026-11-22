@@ -34,14 +34,16 @@ export interface AuthUser {
 export interface LoginResponse {
   success?: boolean;
   message?: string;
-  user?: AuthUser;
+  data?: {
+    userId: number;
+    email: string;
+    role: string;
+  };
 }
-
-export interface GoogleLoginResponse extends LoginResponse {}
 
 interface SessionResponse {
   success?: boolean;
-  user?: AuthUser | null;
+  data?: AuthUser | null;
   message?: string;
 }
 
@@ -56,11 +58,10 @@ export class AuthService {
   private readonly apiUrl =
     `${environment.apiUrl.replace(/\/+$/, '')}/auth`;
 
-  private readonly currentUserSubject =
-    new BehaviorSubject<AuthUser | null>(null);
+  private sessionVersion = 0;
+  private readonly currentUserSubject =new BehaviorSubject<AuthUser | null>(null);
 
-  readonly currentUser$ =
-    this.currentUserSubject.asObservable();
+  readonly currentUser$ =this.currentUserSubject.asObservable();
 
   /**
    * Current authenticated user.
@@ -80,6 +81,7 @@ export class AuthService {
    * Clear authenticated user.
    */
   clearCurrentUser(): void {
+    this.sessionVersion += 1;
     this.currentUserSubject.next(null);
   }
 
@@ -90,6 +92,7 @@ export class AuthService {
    * GET /auth/me
    */
   restoreSession(): Observable<AuthUser | null> {
+    const requestVersion = this.sessionVersion;
 
     return this.http.get<SessionResponse>(
       `${this.apiUrl}/me`,
@@ -98,9 +101,13 @@ export class AuthService {
       }
     ).pipe(
 
-      map(response => response.user ?? null),
+      map(response => response.data ?? null),
 
       tap(user => {
+        if (requestVersion !== this.sessionVersion) {
+          return;
+        }
+
         if (user) {
           this.setCurrentUser(user);
         } else {
@@ -110,7 +117,9 @@ export class AuthService {
 
       catchError(error => {
 
-        this.clearCurrentUser();
+        if (requestVersion === this.sessionVersion) {
+          this.clearCurrentUser();
+        }
 
         if (
           error?.status !== 401 &&
@@ -128,13 +137,13 @@ export class AuthService {
   }
 
   /**
-   * Login using email or phone and password.
+   * Login using email and password.
    *
    * Backend:
    * POST /auth/login
    */
   loginWithPassword(
-    identifier: string,
+    email: string,
     password: string
   ): Observable<LoginResponse> {
 
@@ -143,11 +152,14 @@ export class AuthService {
       switchMap(() =>
         this.http.post<LoginResponse>(
           `${this.apiUrl}/login`,
-          {
-            identifier: identifier.trim(),
+          new URLSearchParams({
+            email: email.trim(),
             password
-          },
+          }).toString(),
           {
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded'
+            },
             withCredentials: true
           }
         )
@@ -155,54 +167,29 @@ export class AuthService {
 
       switchMap(response => {
 
-        if (!response?.success || !response.user) {
+        if (!response?.success || !response.data) {
           return of(response);
         }
 
-        this.setCurrentUser(response.user);
+        const authenticatedUser: AuthUser = {
+          id: response.data.userId,
+          email: response.data.email,
+          role: response.data.role
+        };
 
-        // Refresh CSRF token for the authenticated session.
+        this.sessionVersion += 1;
+        this.setCurrentUser(authenticatedUser);
+
+        // Refresh the authenticated session and load the complete profile.
         return this.csrfService.refresh().pipe(
-          map(() => response)
-        );
-      })
-    );
-  }
+          switchMap(() => this.restoreSession()),
+          map(user => {
+            if (!user) {
+              this.setCurrentUser(authenticatedUser);
+            }
 
-  /**
-   * Google authentication.
-   *
-   * Backend:
-   * POST /auth/google
-   */
-  loginWithGoogle(
-    idToken: string
-  ): Observable<GoogleLoginResponse> {
-
-    return this.csrfService.initialize().pipe(
-
-      switchMap(() =>
-        this.http.post<GoogleLoginResponse>(
-          `${this.apiUrl}/google`,
-          {
-            idToken
-          },
-          {
-            withCredentials: true
-          }
-        )
-      ),
-
-      switchMap(response => {
-
-        if (!response?.success || !response.user) {
-          return of(response);
-        }
-
-        this.setCurrentUser(response.user);
-
-        return this.csrfService.refresh().pipe(
-          map(() => response)
+            return response;
+          })
         );
       })
     );

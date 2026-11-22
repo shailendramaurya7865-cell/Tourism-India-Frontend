@@ -65,17 +65,43 @@
           <span class="notification-count">3</span>
         </button>
 
-        <div class="admin-profile">
+        <div class="admin-profile-container" *ngIf="currentUser$ | async as user">
+          <button
+            class="admin-profile"
+            type="button"
+            (click)="toggleProfileMenu()"
+            [attr.aria-expanded]="profileMenuOpen"
+            aria-label="Open admin profile menu">
+            <img
+              *ngIf="user.picture || user.profileImgUrl"
+              class="profile-avatar"
+              [src]="user.picture || user.profileImgUrl"
+              alt=""
+              referrerpolicy="no-referrer" />
+            <span *ngIf="!user.picture && !user.profileImgUrl" class="profile-avatar">
+              {{ getInitials(user) }}
+            </span>
+            <span class="profile-info">
+              <strong>{{ user.name || ((user.firstName || '') + ' ' + (user.lastName || '')).trim() || user.email }}</strong>
+              <span>{{ user.role || 'Administrator' }}</span>
+            </span>
+            <span class="profile-arrow" aria-hidden="true">⌄</span>
+          </button>
 
-          <div class="profile-avatar">A</div>
-
-          <div class="profile-info">
-            <strong>Admin</strong>
-            <span>Super Admin</span>
+          <div class="profile-dropdown" *ngIf="profileMenuOpen">
+            <div class="profile-dropdown-user">
+              <strong>{{ user.name || ((user.firstName || '') + ' ' + (user.lastName || '')).trim() || user.email }}</strong>
+              <span>{{ user.email }}</span>
+            </div>
+            <a routerLink="/profile" (click)="profileMenuOpen = false">
+              <span aria-hidden="true">👤</span>
+              Manage Profile
+            </a>
+            <button type="button" class="logout-button" [disabled]="loggingOut" (click)="logout()">
+              <span aria-hidden="true">↪</span>
+              {{ loggingOut ? 'Signing out...' : 'Logout' }}
+            </button>
           </div>
-
-          <span class="profile-arrow">⌄</span>
-
         </div>
 
       </div>

@@ -1,0 +1,56 @@
+<main class="auth-page">
+  <div class="auth-background auth-background-one" aria-hidden="true"></div>
+  <div class="auth-background auth-background-two" aria-hidden="true"></div>
+
+  <section class="auth-layout" aria-labelledby="signupTitle">
+    <div class="auth-card">
+      <a routerLink="/" class="mobile-brand">
+        <span aria-hidden="true">🪷</span>
+        <span>Tourism India</span>
+      </a>
+
+      <div class="card-heading">
+        <span class="card-eyebrow">JOIN TOURISM INDIA</span>
+        <h1 id="signupTitle">Create your account</h1>
+        <p>Sign up to make your journeys more personal.</p>
+      </div>
+
+      <form class="auth-form">
+        <div class="name-fields">
+          <div class="form-field">
+            <label for="firstName">First name</label>
+            <input id="firstName" class="text-input" type="text" name="firstName" autocomplete="given-name" placeholder="First name" required />
+          </div>
+          <div class="form-field">
+            <label for="lastName">Last name</label>
+            <input id="lastName" class="text-input" type="text" name="lastName" autocomplete="family-name" placeholder="Last name" required />
+          </div>
+        </div>
+
+        <label for="email">Email address</label>
+        <input id="email" class="text-input" type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+
+        <label for="password">Password</label>
+        <input id="password" class="text-input" type="password" name="password" autocomplete="new-password" placeholder="Create a password" required />
+
+        <label for="confirmPassword">Confirm password</label>
+        <input id="confirmPassword" class="text-input" type="password" name="confirmPassword" autocomplete="new-password" placeholder="Re-enter your password" required />
+
+        <button type="button" class="primary-button" disabled>
+          Sign up
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <p class="login-prompt">
+        Already have an account?
+        <a routerLink="/login">Log in</a>
+      </p>
+
+      <div class="security-note">
+        <span aria-hidden="true">♧</span>
+        <span>Your account security matters to us.</span>
+      </div>
+    </div>
+  </section>
+</main>

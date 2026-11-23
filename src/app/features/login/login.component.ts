@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import {
   AuthService,
@@ -15,8 +15,9 @@ import {
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
   private readonly router = inject(Router);
+  private readonly activatedRoute = inject(ActivatedRoute);
   private readonly authService = inject(AuthService);
 
   email = '';
@@ -24,6 +25,12 @@ export class LoginComponent {
   message = '';
   loading = false;
   hasError = false;
+
+  ngOnInit(): void {
+    if (this.activatedRoute.snapshot.queryParamMap.get('registered') === 'true') {
+      this.message = 'Registration successful. Please log in.';
+    }
+  }
 
   submitLogin(): void {
     if (this.loading) {

@@ -41,6 +41,17 @@ export interface LoginResponse {
   };
 }
 
+export interface RegisterResponse {
+  success?: boolean;
+  message?: string;
+  data?: {
+    userId: number;
+    firstName: string;
+    lastName: string;
+    email: string;
+  };
+}
+
 interface SessionResponse {
   success?: boolean;
   data?: AuthUser | null;
@@ -192,6 +203,38 @@ export class AuthService {
           })
         );
       })
+    );
+  }
+
+  /**
+   * Register a user with the provided account details.
+   *
+   * Backend:
+   * POST /auth/register
+   */
+  register(
+    firstName: string,
+    lastName: string,
+    email: string,
+    password: string,
+    confirmPassword: string
+  ): Observable<RegisterResponse> {
+    return this.csrfService.initialize().pipe(
+      switchMap(() =>
+        this.http.post<RegisterResponse>(
+          `${this.apiUrl}/register`,
+          {
+            firstName: firstName.trim(),
+            lastName: lastName.trim(),
+            email: email.trim(),
+            password,
+            confirmPassword
+          },
+          {
+            withCredentials: true
+          }
+        )
+      )
     );
   }
 

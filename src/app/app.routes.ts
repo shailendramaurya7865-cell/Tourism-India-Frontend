@@ -126,6 +126,12 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/admin/tourist-place-management/tourist-place-management.component')
             .then(m => m.TouristPlaceManagementComponent)
+      },
+      {
+        path: 'users',
+        loadComponent: () =>
+          import('./features/admin/user-management/user-management.component')
+            .then(m => m.UserManagementComponent)
       }
 
 

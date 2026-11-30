@@ -1,0 +1,184 @@
+<div class="users-page">
+  <header class="page-header">
+    <div>
+      <span class="breadcrumb">Admin / User Management / Users</span>
+      <h1>User Management</h1>
+      <p>View and manage registered Tourism India accounts.</p>
+    </div>
+    <div class="updated-label">
+      <span class="live-dot"></span>
+      User directory
+    </div>
+  </header>
+
+  <div class="alert alert-error" *ngIf="statsErrorMessage" role="alert">
+    <span>{{ statsErrorMessage }}</span>
+    <button type="button" aria-label="Dismiss statistics error" (click)="statsErrorMessage = ''">×</button>
+  </div>
+
+  <section class="stats-grid" aria-label="User statistics">
+    <article class="stat-card">
+      <div class="stat-icon total-icon" aria-hidden="true">♟</div>
+      <div class="stat-content">
+        <span>Total Users</span>
+        <h2>{{ statsLoading ? '—' : stats.totalUsers }}</h2>
+      </div>
+    </article>
+    <article class="stat-card">
+      <div class="stat-icon active-icon" aria-hidden="true">✓</div>
+      <div class="stat-content">
+        <span>Active Users</span>
+        <h2>{{ statsLoading ? '—' : stats.activeUsers }}</h2>
+      </div>
+    </article>
+    <article class="stat-card">
+      <div class="stat-icon inactive-icon" aria-hidden="true">○</div>
+      <div class="stat-content">
+        <span>Inactive Users</span>
+        <h2>{{ statsLoading ? '—' : stats.inactiveUsers }}</h2>
+      </div>
+    </article>
+    <article class="stat-card">
+      <div class="stat-icon admin-icon" aria-hidden="true">♙</div>
+      <div class="stat-content">
+        <span>Administrators</span>
+        <h2>{{ statsLoading ? '—' : stats.adminUsers }}</h2>
+      </div>
+    </article>
+  </section>
+
+  <section class="content-card">
+    <div class="table-header">
+      <div class="table-heading">
+        <h2>All Users <span class="count-badge">{{ totalElements }}</span></h2>
+        <p>Browse registered users and filter by account details, role, or status.</p>
+      </div>
+      <button
+        *ngIf="hasActiveFilters"
+        class="clear-filters"
+        type="button"
+        (click)="clearFilters()">
+        Clear filters
+      </button>
+    </div>
+
+    <div class="filters" aria-label="Search and filter users">
+      <label class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          [(ngModel)]="searchTerm"
+          placeholder="Search name, email or phone..."
+          aria-label="Search users by name, email or phone" />
+        <button
+          *ngIf="searchTerm"
+          type="button"
+          class="clear-search"
+          aria-label="Clear search"
+          (click)="searchTerm = ''">×</button>
+      </label>
+
+      <label class="select-filter">
+        <span>Role</span>
+        <select [(ngModel)]="roleFilter" aria-label="Filter by role">
+          <option value="ALL">All roles</option>
+          <option value="USER">User</option>
+          <option value="ADMIN">Admin</option>
+        </select>
+      </label>
+
+      <label class="select-filter">
+        <span>Status</span>
+        <select [(ngModel)]="statusFilter" aria-label="Filter by status">
+          <option value="ALL">All statuses</option>
+          <option value="ACTIVE">Active</option>
+          <option value="INACTIVE">Inactive</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="error-state" *ngIf="errorMessage && !loading" role="alert">
+      <span>{{ errorMessage }}</span>
+      <button type="button" (click)="loadUsers()">Retry</button>
+    </div>
+
+    <div class="loading-state" *ngIf="loading" role="status">
+      <span class="loading-spinner"></span>
+      <span>Loading users...</span>
+    </div>
+
+    <div class="empty-state" *ngIf="!loading && !errorMessage && filteredUsers.length === 0">
+      <div class="empty-icon" aria-hidden="true">♟</div>
+      <h3>{{ hasActiveFilters ? 'No matching users' : 'No users found' }}</h3>
+      <p>{{ hasActiveFilters ? 'Try adjusting your search or filters.' : 'There are no users to display yet.' }}</p>
+      <button *ngIf="hasActiveFilters" type="button" class="clear-filters" (click)="clearFilters()">
+        Clear filters
+      </button>
+    </div>
+
+    <div class="table-wrapper" *ngIf="!loading && !errorMessage && filteredUsers.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>USER</th>
+            <th>PHONE</th>
+            <th>ROLE</th>
+            <th>JOINED</th>
+            <th>STATUS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of filteredUsers">
+            <td>
+              <div class="user-info">
+                <span class="user-avatar" aria-hidden="true">{{ getAvatarLetter(user) }}</span>
+                <span class="user-details">
+                  <strong>{{ getDisplayName(user) }}</strong>
+                  <small>{{ user.email }}</small>
+                </span>
+              </div>
+            </td>
+            <td class="phone-cell">{{ user.phoneNumber || '—' }}</td>
+            <td>
+              <span class="role-badge" [class.admin-role]="user.role === 'ADMIN'">
+                {{ user.role === 'ADMIN' ? 'Admin' : 'User' }}
+              </span>
+            </td>
+            <td class="date-cell">{{ user.createdAt ? (user.createdAt | date:'dd MMM yyyy') : '—' }}</td>
+            <td>
+              <span class="status-badge" [class.active]="user.status" [class.inactive]="!user.status">
+                <span class="status-dot"></span>
+                {{ user.status ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="table-footer" *ngIf="!loading && !errorMessage && totalPages > 0">
+      <span>
+        Showing {{ filteredUsers.length }} of {{ totalElements }} users
+        <ng-container *ngIf="hasActiveFilters"> on this page</ng-container>
+      </span>
+      <nav class="pagination" aria-label="User table pagination">
+        <button
+          type="button"
+          aria-label="Previous page"
+          [disabled]="currentPage === 0"
+          (click)="goToPage(currentPage - 1)">‹</button>
+        <button
+          *ngFor="let page of pages"
+          type="button"
+          [attr.aria-current]="page === currentPage ? 'page' : null"
+          [class.current]="page === currentPage"
+          (click)="goToPage(page)">{{ page + 1 }}</button>
+        <button
+          type="button"
+          aria-label="Next page"
+          [disabled]="currentPage >= totalPages - 1"
+          (click)="goToPage(currentPage + 1)">›</button>
+      </nav>
+    </footer>
+  </section>
+</div>

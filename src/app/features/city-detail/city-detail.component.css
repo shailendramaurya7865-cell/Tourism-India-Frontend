@@ -17,7 +17,7 @@
 
 .status-container p {
     color: #647067;
-    font-size: 15px;
+    font-size: var(--font-size-base);
     line-height: 1.7;
 }
 
@@ -59,12 +59,12 @@
 
 .retry-button {
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     padding: 12px 24px;
     background: #286b49;
-    color: #fff;
-    font-size: 14px;
-    font-weight: 600;
+    color: var(--color-white);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
     transition: background 0.25s ease, transform 0.25s ease;
 }
@@ -122,7 +122,7 @@
     max-width: 1240px;
     margin: 0 auto;
     padding: 90px 48px;
-    color: #fff;
+    color: var(--color-white);
 }
 
 .breadcrumb {
@@ -132,11 +132,11 @@
     gap: 11px;
     margin-bottom: 38px;
     color: rgba(255, 255, 255, 0.82);
-    font-size: 13px;
+    font-size: var(--font-size-sm);
 }
 
 .breadcrumb a {
-    color: #fff;
+    color: var(--color-white);
     text-decoration: none;
     transition: color 0.2s ease;
 }
@@ -153,18 +153,18 @@
     display: inline-block;
     margin-bottom: 18px;
     color: #c3e6c9;
-    font-size: 12px;
-    font-weight: 700;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
     letter-spacing: 3px;
 }
 
 .city-hero h1 {
     max-width: 800px;
     margin: 0 0 18px;
-    color: #fff;
+    color: var(--color-white);
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(42px, 6vw, 76px);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     line-height: 1.1;
     letter-spacing: -1.5px;
 }
@@ -173,7 +173,7 @@
     max-width: 650px;
     margin: 0 0 32px;
     color: rgba(255, 255, 255, 0.91);
-    font-size: 18px;
+    font-size: var(--font-size-xl);
     line-height: 1.8;
 }
 
@@ -185,9 +185,9 @@
     border: 1px solid rgba(255, 255, 255, 0.55);
     border-radius: 7px;
     background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    font-size: 14px;
-    font-weight: 600;
+    color: var(--color-white);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
     text-decoration: none;
     backdrop-filter: blur(8px);
     transition:
@@ -197,14 +197,14 @@
 }
 
 .city-hero .explore-button:hover {
-    background: #fff;
-    border-color: #fff;
+    background: var(--color-white);
+    border-color: var(--color-white);
     color: #245c3d;
     transform: translateY(-2px);
 }
 
 .city-hero .explore-button span {
-    font-size: 20px;
+    font-size: var(--font-size-2xl);
 }
 
 /* =========================================
@@ -226,8 +226,8 @@
     display: inline-block;
     margin-bottom: 13px;
     color: #39835b;
-    font-size: 11px;
-    font-weight: 800;
+    font-size: var(--font-size-2xs);
+    font-weight: var(--font-weight-extrabold);
     letter-spacing: 2.5px;
 }
 
@@ -236,7 +236,7 @@
     color: #253a2e;
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(30px, 4vw, 43px);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     line-height: 1.2;
 }
 
@@ -244,7 +244,7 @@
     max-width: 650px;
     margin: 0;
     color: #738076;
-    font-size: 15px;
+    font-size: var(--font-size-base);
     line-height: 1.85;
 }
 
@@ -267,8 +267,8 @@
     gap: 12px;
     padding-bottom: 6px;
     color: #2e7850;
-    font-size: 14px;
-    font-weight: 700;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
     text-decoration: none;
     transition: color 0.2s ease;
 }
@@ -278,7 +278,7 @@
 }
 
 .view-all-link span {
-    font-size: 20px;
+    font-size: var(--font-size-2xl);
     transition: transform 0.2s ease;
 }
 
@@ -310,7 +310,7 @@
     margin: 0 auto;
     padding: 34px 42px;
     border: 1px solid #e8eee8;
-    border-radius: 12px;
+    border-radius: var(--radius-md);
     background: #f8faf7;
 }
 
@@ -324,7 +324,7 @@
 .state-description {
     margin: 0;
     color: #58665c;
-    font-size: 16px;
+    font-size: var(--font-size-lg);
     line-height: 2;
     text-align: center;
     white-space: pre-line;
@@ -338,12 +338,12 @@
     gap: 10px;
     margin-top: 24px;
     color: #748075;
-    font-size: 14px;
+    font-size: var(--font-size-md);
 }
 
 .city-state-info a {
     color: #2f7950;
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     text-decoration: none;
 }
 
@@ -374,8 +374,8 @@
     min-width: 0;
     overflow: hidden;
     border: 1px solid #e9eee9;
-    border-radius: 12px;
-    background: #fff;
+    border-radius: var(--radius-md);
+    background: var(--color-white);
     box-shadow: 0 5px 22px rgba(29, 54, 37, 0.045);
     transition:
         transform 0.3s ease,
@@ -423,7 +423,7 @@
 }
 
 .place-image-placeholder small {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
 }
 
 .place-city-badge {
@@ -436,9 +436,9 @@
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 5px;
     background: rgba(23, 43, 30, 0.78);
-    color: #fff;
-    font-size: 11px;
-    font-weight: 600;
+    color: var(--color-white);
+    font-size: var(--font-size-2xs);
+    font-weight: var(--font-weight-semibold);
     text-overflow: ellipsis;
     white-space: nowrap;
     backdrop-filter: blur(6px);
@@ -455,22 +455,22 @@
     gap: 6px;
     margin-bottom: 12px;
     color: #5e6b61;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
 }
 
 .place-rating .star {
     color: #e4a52d;
-    font-size: 16px;
+    font-size: var(--font-size-lg);
 }
 
 .place-rating strong {
     color: #344b39;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
 }
 
 .review-count {
     color: #89938a;
-    font-size: 11px;
+    font-size: var(--font-size-2xs);
 }
 
 .place-card-body h3 {
@@ -478,7 +478,7 @@
     color: #2a3d30;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 22px;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     line-height: 1.4;
     overflow-wrap: anywhere;
 }
@@ -489,7 +489,7 @@
     gap: 7px;
     margin: 0 0 20px;
     color: #7a857c;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     line-height: 1.7;
 }
 
@@ -502,8 +502,8 @@
     align-items: center;
     gap: 10px;
     color: #31784e;
-    font-size: 13px;
-    font-weight: 700;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
     text-decoration: none;
 }
 
@@ -552,7 +552,7 @@
     padding: 27px;
     border: 1px solid #e5ece4;
     border-radius: 10px;
-    background: #fff;
+    background: var(--color-white);
     transition:
         transform 0.25s ease,
         border-color 0.25s ease,
@@ -574,14 +574,14 @@
     border-radius: 9px;
     background: #eaf3e9;
     color: #397b50;
-    font-size: 20px;
+    font-size: var(--font-size-2xl);
 }
 
 .activity-card h3 {
     margin: 0;
     color: #304535;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
     line-height: 1.6;
     overflow-wrap: anywhere;
 }
@@ -606,7 +606,7 @@
 .empty-section p {
     margin: 0;
     color: #7a857c;
-    font-size: 14px;
+    font-size: var(--font-size-md);
     line-height: 1.8;
 }
 
@@ -624,7 +624,7 @@
     margin-bottom: 50px;
     padding: 65px 30px;
     overflow: hidden;
-    border-radius: 16px;
+    border-radius: var(--radius-lg);
     background:
         radial-gradient(
             circle at 90% 15%,
@@ -632,7 +632,7 @@
             transparent 30%
         ),
         linear-gradient(135deg, #214b35, #326b49);
-    color: #fff;
+    color: var(--color-white);
     text-align: center;
 }
 
@@ -646,17 +646,17 @@
     display: inline-block;
     margin-bottom: 17px;
     color: #c6e4cb;
-    font-size: 11px;
-    font-weight: 800;
+    font-size: var(--font-size-2xs);
+    font-weight: var(--font-weight-extrabold);
     letter-spacing: 2.5px;
 }
 
 .city-cta h2 {
     margin: 0 0 17px;
-    color: #fff;
+    color: var(--color-white);
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(29px, 4vw, 43px);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     line-height: 1.25;
 }
 
@@ -664,7 +664,7 @@
     max-width: 550px;
     margin: 0 auto 28px;
     color: rgba(255, 255, 255, 0.83);
-    font-size: 15px;
+    font-size: var(--font-size-base);
     line-height: 1.9;
 }
 
@@ -673,12 +673,12 @@
     align-items: center;
     gap: 13px;
     padding: 14px 24px;
-    border: 1px solid #fff;
+    border: 1px solid var(--color-white);
     border-radius: 7px;
-    background: #fff;
+    background: var(--color-white);
     color: #28583b;
-    font-size: 14px;
-    font-weight: 700;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
     text-decoration: none;
     transition:
         background 0.25s ease,
@@ -689,11 +689,11 @@
 .city-cta .cta-button:hover {
     transform: translateY(-3px);
     background: transparent;
-    color: #fff;
+    color: var(--color-white);
 }
 
 .city-cta .cta-button span {
-    font-size: 18px;
+    font-size: var(--font-size-xl);
 }
 
 .city-cta .cta-decoration {
@@ -771,12 +771,12 @@
     .breadcrumb {
         gap: 8px;
         margin-bottom: 32px;
-        font-size: 11px;
+        font-size: var(--font-size-2xs);
     }
 
     .city-hero .hero-label {
         margin-bottom: 14px;
-        font-size: 10px;
+        font-size: var(--font-size-micro);
         letter-spacing: 2px;
     }
 
@@ -788,13 +788,13 @@
 
     .city-hero .hero-tagline {
         margin-bottom: 25px;
-        font-size: 15px;
+        font-size: var(--font-size-base);
         line-height: 1.75;
     }
 
     .city-hero .explore-button {
         padding: 12px 17px;
-        font-size: 13px;
+        font-size: var(--font-size-sm);
     }
 
     .section {
@@ -806,7 +806,7 @@
     }
 
     .section-heading .eyebrow {
-        font-size: 10px;
+        font-size: var(--font-size-micro);
         letter-spacing: 2px;
     }
 
@@ -815,7 +815,7 @@
     }
 
     .section-subtitle {
-        font-size: 14px;
+        font-size: var(--font-size-md);
         line-height: 1.75;
     }
 
@@ -832,7 +832,7 @@
     .view-all-link {
         gap: 5px;
         padding-top: 7px;
-        font-size: 12px;
+        font-size: var(--font-size-xs);
         white-space: nowrap;
     }
 
@@ -846,13 +846,13 @@
     }
 
     .state-description {
-        font-size: 14px;
+        font-size: var(--font-size-md);
         line-height: 1.9;
         text-align: left;
     }
 
     .city-state-info {
-        font-size: 13px;
+        font-size: var(--font-size-sm);
     }
 
     .place-grid {
@@ -899,7 +899,7 @@
         min-height: 320px;
         margin: 15px 14px 30px;
         padding: 50px 22px;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
     }
 
     .city-cta h2 {
@@ -907,13 +907,13 @@
     }
 
     .city-cta p {
-        font-size: 14px;
+        font-size: var(--font-size-md);
         line-height: 1.8;
     }
 
     .city-cta .cta-button {
         padding: 13px 18px;
-        font-size: 13px;
+        font-size: var(--font-size-sm);
     }
 
     .city-cta .cta-decoration {
@@ -926,14 +926,3 @@
 /* =========================================
    REDUCED MOTION ACCESSIBILITY
 ========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
-}

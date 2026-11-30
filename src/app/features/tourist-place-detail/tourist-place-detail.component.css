@@ -20,7 +20,7 @@
 
 .status-container p {
     color: #647067;
-    font-size: 15px;
+    font-size: var(--font-size-base);
     line-height: 1.7;
 }
 
@@ -62,12 +62,12 @@
 
 .retry-button {
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     padding: 12px 24px;
     background: #286b49;
-    color: #fff;
-    font-size: 14px;
-    font-weight: 600;
+    color: var(--color-white);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
     transition: background 0.25s ease, transform 0.25s ease;
 }
@@ -125,7 +125,7 @@
 }
 
 .tourist-place-hero .hero-image-placeholder small {
-    font-size: 13px;
+    font-size: var(--font-size-sm);
 }
 
 .tourist-place-hero .hero-overlay {
@@ -153,7 +153,7 @@
     max-width: 1240px;
     margin: 0 auto;
     padding: 65px 48px 60px;
-    color: #fff;
+    color: var(--color-white);
 }
 
 .breadcrumb {
@@ -163,11 +163,11 @@
     gap: 11px;
     margin-bottom: 38px;
     color: rgba(255, 255, 255, 0.82);
-    font-size: 13px;
+    font-size: var(--font-size-sm);
 }
 
 .breadcrumb a {
-    color: #fff;
+    color: var(--color-white);
     text-decoration: none;
     transition: color 0.2s ease;
 }
@@ -185,8 +185,8 @@
     display: inline-block;
     margin-bottom: 17px;
     color: #c3e6c9;
-    font-size: 12px;
-    font-weight: 800;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-extrabold);
     letter-spacing: 3px;
     text-transform: uppercase;
 }
@@ -194,10 +194,10 @@
 .tourist-place-hero h1 {
     max-width: 900px;
     margin: 0 0 18px;
-    color: #fff;
+    color: var(--color-white);
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(42px, 6vw, 76px);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     line-height: 1.1;
     letter-spacing: -1.5px;
     overflow-wrap: anywhere;
@@ -211,12 +211,12 @@
     gap: 9px;
     margin-bottom: 20px;
     color: rgba(255, 255, 255, 0.91);
-    font-size: 15px;
+    font-size: var(--font-size-base);
 }
 
 .place-hero-location a {
-    color: #fff;
-    font-weight: 600;
+    color: var(--color-white);
+    font-weight: var(--font-weight-semibold);
     text-decoration: none;
     border-bottom: 1px solid rgba(255, 255, 255, 0.55);
     transition: color 0.2s ease, border-color 0.2s ease;
@@ -238,19 +238,19 @@
     gap: 6px;
     margin-bottom: 12px;
     color: #5e6b61;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
 }
 
 .hero-rating {
     gap: 8px;
     margin-bottom: 22px;
-    color: #fff;
-    font-size: 14px;
+    color: var(--color-white);
+    font-size: var(--font-size-md);
 }
 
 .place-rating .star {
     color: #e4a52d;
-    font-size: 16px;
+    font-size: var(--font-size-lg);
 }
 
 .hero-rating .star {
@@ -260,22 +260,22 @@
 
 .place-rating strong {
     color: #344b39;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
 }
 
 .hero-rating strong {
-    color: #fff;
-    font-size: 15px;
+    color: var(--color-white);
+    font-size: var(--font-size-base);
 }
 
 .review-count {
     color: #89938a;
-    font-size: 11px;
+    font-size: var(--font-size-2xs);
 }
 
 .hero-rating .review-count {
     color: rgba(255, 255, 255, 0.75);
-    font-size: 12px;
+    font-size: var(--font-size-xs);
 }
 
 /* Matches .category-badge in the HTML */
@@ -294,9 +294,9 @@
     border: 1px solid rgba(255, 255, 255, 0.38);
     border-radius: 5px;
     background: rgba(255, 255, 255, 0.12);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 600;
+    color: var(--color-white);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
     backdrop-filter: blur(8px);
 }
 
@@ -308,9 +308,9 @@
     border: 1px solid rgba(255, 255, 255, 0.65);
     border-radius: 7px;
     background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    font-size: 14px;
-    font-weight: 600;
+    color: var(--color-white);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
     text-decoration: none;
     backdrop-filter: blur(8px);
     transition:
@@ -320,14 +320,14 @@
 }
 
 .tourist-place-hero .explore-button:hover {
-    background: #fff;
-    border-color: #fff;
+    background: var(--color-white);
+    border-color: var(--color-white);
     color: #245c3d;
     transform: translateY(-2px);
 }
 
 .tourist-place-hero .explore-button span {
-    font-size: 20px;
+    font-size: var(--font-size-2xl);
 }
 
 /* =========================================
@@ -350,8 +350,8 @@
     display: inline-block;
     margin-bottom: 13px;
     color: #39835b;
-    font-size: 11px;
-    font-weight: 800;
+    font-size: var(--font-size-2xs);
+    font-weight: var(--font-weight-extrabold);
     letter-spacing: 2.5px;
     text-transform: uppercase;
 }
@@ -361,7 +361,7 @@
     color: #253a2e;
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(30px, 4vw, 43px);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     line-height: 1.2;
 }
 
@@ -369,7 +369,7 @@
     max-width: 700px;
     margin: 0;
     color: #738076;
-    font-size: 15px;
+    font-size: var(--font-size-base);
     line-height: 1.85;
 }
 
@@ -397,7 +397,7 @@
     margin: 0 auto;
     padding: 35px 42px;
     border: 1px solid #e8eee8;
-    border-radius: 12px;
+    border-radius: var(--radius-md);
     background: #f8faf7;
 }
 
@@ -412,7 +412,7 @@
 .state-description {
     margin: 0;
     color: #58665c;
-    font-size: 16px;
+    font-size: var(--font-size-lg);
     line-height: 2;
     white-space: pre-line;
     overflow-wrap: anywhere;
@@ -427,12 +427,12 @@
     gap: 10px;
     margin-top: 24px;
     color: #748075;
-    font-size: 14px;
+    font-size: var(--font-size-md);
 }
 
 .city-state-info a {
     color: #2f7950;
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     text-decoration: none;
 }
 
@@ -479,7 +479,7 @@
     padding: 25px 23px;
     border: 1px solid #e5ece4;
     border-radius: 10px;
-    background: #fff;
+    background: var(--color-white);
     transition:
         transform 0.25s ease,
         border-color 0.25s ease,
@@ -507,15 +507,15 @@
 .visitor-info-card h3 {
     margin: 2px 0 9px;
     color: #304535;
-    font-size: 15px;
-    font-weight: 700;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-bold);
     line-height: 1.5;
 }
 
 .visitor-info-card p {
     margin: 0;
     color: #738076;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     line-height: 1.8;
     overflow-wrap: anywhere;
 }
@@ -524,7 +524,7 @@
     display: block;
     margin-top: 5px;
     color: #89938a;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
 }
 
 /* =========================================
@@ -555,7 +555,7 @@
     padding: 32px 36px;
     overflow: hidden;
     border: 1px solid #e2ebe0;
-    border-radius: 12px;
+    border-radius: var(--radius-md);
     background:
         radial-gradient(
             circle at 100% 0%,
@@ -582,13 +582,13 @@
     color: #2b4332;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 23px;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 .best-time-content p {
     margin: 0;
     color: #657268;
-    font-size: 15px;
+    font-size: var(--font-size-base);
     line-height: 1.9;
     white-space: pre-line;
     overflow-wrap: anywhere;
@@ -619,8 +619,8 @@
     margin: 0 auto;
     padding: 30px;
     border: 1px solid #e6ece5;
-    border-radius: 12px;
-    background: #fff;
+    border-radius: var(--radius-md);
+    background: var(--color-white);
 }
 
 .reach-icon {
@@ -629,7 +629,7 @@
     width: 52px;
     height: 52px;
     place-items: center;
-    border-radius: 12px;
+    border-radius: var(--radius-md);
     background: #eaf3e9;
     font-size: 25px;
 }
@@ -642,7 +642,7 @@
 .reach-details > p {
     margin: 0 0 14px;
     color: #526258;
-    font-size: 14px;
+    font-size: var(--font-size-md);
     line-height: 1.9;
     overflow-wrap: anywhere;
 }
@@ -660,9 +660,9 @@
     border: 1px solid #286b49;
     border-radius: 7px;
     background: #286b49;
-    color: #fff;
-    font-size: 13px;
-    font-weight: 700;
+    color: var(--color-white);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
     text-decoration: none;
     transition:
         background 0.25s ease,
@@ -706,8 +706,8 @@
     gap: 12px;
     padding-bottom: 6px;
     color: #2e7850;
-    font-size: 14px;
-    font-weight: 700;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
     text-decoration: none;
     transition: color 0.2s ease;
 }
@@ -717,7 +717,7 @@
 }
 
 .view-all-link span {
-    font-size: 20px;
+    font-size: var(--font-size-2xl);
     transition: transform 0.2s ease;
 }
 
@@ -735,8 +735,8 @@
     min-width: 0;
     overflow: hidden;
     border: 1px solid #e9eee9;
-    border-radius: 12px;
-    background: #fff;
+    border-radius: var(--radius-md);
+    background: var(--color-white);
     box-shadow: 0 5px 22px rgba(29, 54, 37, 0.045);
     transition:
         transform 0.3s ease,
@@ -784,7 +784,7 @@
 }
 
 .place-image-placeholder small {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
 }
 
 .place-city-badge {
@@ -797,9 +797,9 @@
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 5px;
     background: rgba(23, 43, 30, 0.78);
-    color: #fff;
-    font-size: 11px;
-    font-weight: 600;
+    color: var(--color-white);
+    font-size: var(--font-size-2xs);
+    font-weight: var(--font-weight-semibold);
     text-overflow: ellipsis;
     white-space: nowrap;
     backdrop-filter: blur(6px);
@@ -814,7 +814,7 @@
     color: #2a3d30;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 22px;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     line-height: 1.4;
     overflow-wrap: anywhere;
 }
@@ -825,7 +825,7 @@
     gap: 7px;
     margin: 0 0 12px;
     color: #7a857c;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     line-height: 1.7;
 }
 
@@ -836,7 +836,7 @@
 .place-distance {
     margin: 0 0 16px;
     color: #748075;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
 }
 
 .place-explore-link {
@@ -844,8 +844,8 @@
     align-items: center;
     gap: 10px;
     color: #31784e;
-    font-size: 13px;
-    font-weight: 700;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
     text-decoration: none;
 }
 
@@ -869,8 +869,8 @@
     padding: 60px 20px;
     text-align: center;
     border: 1px solid #e6ece5;
-    border-radius: 12px;
-    background: #fff;
+    border-radius: var(--radius-md);
+    background: var(--color-white);
 }
 
 .empty-section h3 {
@@ -883,7 +883,7 @@
 .empty-section p {
     margin: 0 0 22px;
     color: #7a857c;
-    font-size: 14px;
+    font-size: var(--font-size-md);
     line-height: 1.8;
 }
 
@@ -908,7 +908,7 @@
     width: calc(100% - 64px);
     max-width: 1176px;
     overflow: hidden;
-    border-radius: 16px;
+    border-radius: var(--radius-lg);
     background:
         radial-gradient(
             circle at 90% 15%,
@@ -916,7 +916,7 @@
             transparent 30%
         ),
         linear-gradient(135deg, #214b35, #326b49);
-    color: #fff;
+    color: var(--color-white);
     text-align: center;
 }
 
@@ -930,17 +930,17 @@
     display: inline-block;
     margin-bottom: 17px;
     color: #c6e4cb;
-    font-size: 11px;
-    font-weight: 800;
+    font-size: var(--font-size-2xs);
+    font-weight: var(--font-weight-extrabold);
     letter-spacing: 2.5px;
 }
 
 .tourist-place-cta h2 {
     margin: 0 0 17px;
-    color: #fff;
+    color: var(--color-white);
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(29px, 4vw, 43px);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     line-height: 1.25;
 }
 
@@ -948,7 +948,7 @@
     max-width: 550px;
     margin: 0 auto 28px;
     color: rgba(255, 255, 255, 0.83);
-    font-size: 15px;
+    font-size: var(--font-size-base);
     line-height: 1.9;
 }
 
@@ -957,12 +957,12 @@
     align-items: center;
     gap: 13px;
     padding: 14px 24px;
-    border: 1px solid #fff;
+    border: 1px solid var(--color-white);
     border-radius: 7px;
-    background: #fff;
+    background: var(--color-white);
     color: #28583b;
-    font-size: 14px;
-    font-weight: 700;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
     text-decoration: none;
     transition:
         background 0.25s ease,
@@ -973,11 +973,11 @@
 .tourist-place-cta .cta-button:hover {
     transform: translateY(-3px);
     background: transparent;
-    color: #fff;
+    color: var(--color-white);
 }
 
 .tourist-place-cta .cta-button span {
-    font-size: 18px;
+    font-size: var(--font-size-xl);
 }
 
 .tourist-place-cta .cta-decoration {
@@ -1066,12 +1066,12 @@
     .breadcrumb {
         gap: 8px;
         margin-bottom: 27px;
-        font-size: 11px;
+        font-size: var(--font-size-2xs);
     }
 
     .tourist-place-hero .hero-label {
         margin-bottom: 13px;
-        font-size: 10px;
+        font-size: var(--font-size-micro);
         letter-spacing: 2px;
     }
 
@@ -1084,13 +1084,13 @@
     .place-hero-location {
         gap: 7px;
         margin-bottom: 17px;
-        font-size: 13px;
+        font-size: var(--font-size-sm);
     }
 
     .hero-rating {
         gap: 6px;
         margin-bottom: 18px;
-        font-size: 13px;
+        font-size: var(--font-size-sm);
     }
 
     .hero-categories {
@@ -1100,12 +1100,12 @@
 
     .category-badge {
         padding: 7px 10px;
-        font-size: 11px;
+        font-size: var(--font-size-2xs);
     }
 
     .tourist-place-hero .explore-button {
         padding: 12px 17px;
-        font-size: 13px;
+        font-size: var(--font-size-sm);
     }
 
     .section {
@@ -1117,7 +1117,7 @@
     }
 
     .section-heading .eyebrow {
-        font-size: 10px;
+        font-size: var(--font-size-micro);
         letter-spacing: 2px;
     }
 
@@ -1126,7 +1126,7 @@
     }
 
     .section-subtitle {
-        font-size: 14px;
+        font-size: var(--font-size-md);
         line-height: 1.75;
     }
 
@@ -1140,13 +1140,13 @@
     }
 
     .state-description {
-        font-size: 14px;
+        font-size: var(--font-size-md);
         line-height: 1.9;
     }
 
     .city-state-info {
         justify-content: flex-start;
-        font-size: 13px;
+        font-size: var(--font-size-sm);
     }
 
     .visitor-information-section {
@@ -1183,7 +1183,7 @@
     }
 
     .best-time-content p {
-        font-size: 14px;
+        font-size: var(--font-size-md);
         line-height: 1.8;
     }
 
@@ -1203,12 +1203,12 @@
     }
 
     .reach-details > p {
-        font-size: 13px;
+        font-size: var(--font-size-sm);
     }
 
     .map-link {
         padding: 11px 14px;
-        font-size: 12px;
+        font-size: var(--font-size-xs);
     }
 
     .places-section {
@@ -1228,7 +1228,7 @@
     .view-all-link {
         gap: 5px;
         padding-top: 7px;
-        font-size: 12px;
+        font-size: var(--font-size-xs);
         white-space: nowrap;
     }
 
@@ -1262,7 +1262,7 @@
         min-height: 320px;
         margin: 15px auto 30px;
         padding: 50px 22px;
-        border-radius: 12px;
+        border-radius: var(--radius-md);
     }
 
     .tourist-place-cta h2 {
@@ -1270,13 +1270,13 @@
     }
 
     .tourist-place-cta p {
-        font-size: 14px;
+        font-size: var(--font-size-md);
         line-height: 1.8;
     }
 
     .tourist-place-cta .cta-button {
         padding: 13px 18px;
-        font-size: 13px;
+        font-size: var(--font-size-sm);
     }
 
     .tourist-place-cta .cta-decoration {
@@ -1289,14 +1289,3 @@
 /* =========================================
    REDUCED MOTION ACCESSIBILITY
 ========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
-}

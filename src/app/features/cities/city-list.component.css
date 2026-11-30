@@ -1,11 +1,11 @@
 :host {
     display: block;
-    color: #20302b;
+    color: var(--color-text);
 }
 
 .cities-page {
     overflow: hidden;
-    background: #ffffff;
+    background: var(--color-white);
 }
 
 /* Hero Section */
@@ -16,7 +16,7 @@
     align-items: center;
     min-height: 390px;
     padding: 65px 24px;
-    color: #ffffff;
+    color: var(--color-white);
 
     background:
         linear-gradient(90deg,
@@ -37,8 +37,8 @@
     display: inline-block;
     margin-bottom: 13px;
     color: #d8e9a9;
-    font-size: 11px;
-    font-weight: 800;
+    font-size: var(--font-size-2xs);
+    font-weight: var(--font-weight-extrabold);
     letter-spacing: 2px;
     text-transform: uppercase;
 }
@@ -47,7 +47,7 @@
     max-width: 760px;
     margin: 0;
     font-size: clamp(38px, 5vw, 62px);
-    font-weight: 800;
+    font-weight: var(--font-weight-extrabold);
     line-height: 1.12;
     letter-spacing: -1.8px;
 }
@@ -56,7 +56,7 @@
     max-width: 590px;
     margin: 20px 0 25px;
     color: rgba(255, 255, 255, 0.88);
-    font-size: 15px;
+    font-size: var(--font-size-base);
     line-height: 1.9;
 }
 
@@ -71,14 +71,14 @@
     border-radius: 10px;
     color: rgba(255, 255, 255, 0.9);
     background: rgba(255, 255, 255, 0.1);
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     backdrop-filter: blur(8px);
 }
 
 .count-number {
     color: #d7ed9c;
     font-size: 23px;
-    font-weight: 800;
+    font-weight: var(--font-weight-extrabold);
 }
 
 /* Cities Section */
@@ -100,7 +100,7 @@
 .section-heading .eyebrow {
     margin-bottom: 9px;
     color: #37805a;
-    font-size: 10px;
+    font-size: var(--font-size-micro);
     letter-spacing: 1.7px;
 }
 
@@ -108,7 +108,7 @@
     margin: 0;
     color: #1c3027;
     font-size: clamp(27px, 3vw, 35px);
-    font-weight: 800;
+    font-weight: var(--font-weight-extrabold);
     line-height: 1.25;
     letter-spacing: -0.8px;
 }
@@ -116,8 +116,8 @@
 .section-heading p {
     max-width: 620px;
     margin: 10px 0 0;
-    color: #748078;
-    font-size: 14px;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-md);
     line-height: 1.8;
 }
 
@@ -137,9 +137,9 @@
     overflow: hidden;
     flex-direction: column;
     border: 1px solid #e7ece7;
-    border-radius: 16px;
+    border-radius: var(--radius-lg);
     color: inherit;
-    background: #ffffff;
+    background: var(--color-white);
     cursor: pointer;
     box-shadow: 0 4px 18px rgba(25, 53, 38, 0.035);
     transition:
@@ -155,7 +155,7 @@
 }
 
 .city-card:focus-visible {
-    outline: 3px solid #287653;
+    outline: 3px solid var(--color-primary);
     outline-offset: 4px;
 }
 
@@ -189,7 +189,7 @@
     color: #4b795c;
     background: linear-gradient(135deg, #e2eddf, #cbdcc9);
     font-size: 48px;
-    font-weight: 800;
+    font-weight: var(--font-weight-extrabold);
 }
 
 .city-image-shade {
@@ -211,10 +211,10 @@
     padding: 7px 11px;
     border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 7px;
-    color: #ffffff;
+    color: var(--color-white);
     background: rgba(19, 44, 31, 0.75);
-    font-size: 11px;
-    font-weight: 750;
+    font-size: var(--font-size-2xs);
+    font-weight: var(--font-weight-heavy);
     text-overflow: ellipsis;
     white-space: nowrap;
     backdrop-filter: blur(8px);
@@ -234,7 +234,7 @@
     margin: 0;
     color: #20352a;
     font-size: 21px;
-    font-weight: 800;
+    font-weight: var(--font-weight-extrabold);
     line-height: 1.4;
 }
 
@@ -244,7 +244,7 @@
     min-height: 66px;
     margin: 10px 0 20px;
     color: #778179;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     line-height: 1.8;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
@@ -264,9 +264,9 @@
 }
 
 .discover-label {
-    color: #287653;
-    font-size: 12px;
-    font-weight: 800;
+    color: var(--color-primary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-extrabold);
 }
 
 .city-arrow {
@@ -276,9 +276,9 @@
     width: 31px;
     height: 31px;
     border-radius: 9px;
-    color: #287653;
-    background: #edf5ed;
-    font-size: 18px;
+    color: var(--color-primary);
+    background: var(--color-primary-light);
+    font-size: var(--font-size-xl);
     transition:
         transform 0.2s ease,
         background 0.2s ease;
@@ -306,7 +306,7 @@
     max-width: 500px;
     margin: 0;
     color: #78837b;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     line-height: 1.8;
 }
 
@@ -314,14 +314,14 @@
     margin: 0;
     color: #27382e;
     font-size: 22px;
-    font-weight: 800;
+    font-weight: var(--font-weight-extrabold);
 }
 
 .loader {
     width: 36px;
     height: 36px;
     border: 4px solid #e4eee5;
-    border-top-color: #287653;
+    border-top-color: var(--color-primary);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
 }
@@ -330,18 +330,18 @@
     margin-top: 5px;
     padding: 12px 20px;
     border: none;
-    border-radius: 8px;
-    color: #ffffff;
-    background: #287653;
+    border-radius: var(--radius-sm);
+    color: var(--color-white);
+    background: var(--color-primary);
     font: inherit;
-    font-size: 13px;
-    font-weight: 750;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-heavy);
     cursor: pointer;
     transition: background 0.2s ease;
 }
 
 .retry-button:hover {
-    background: #1c5d40;
+    background: var(--color-primary-dark);
 }
 
 .retry-button:focus-visible {
@@ -389,7 +389,7 @@
 
     .cities-hero-content>p {
         margin: 16px 0 22px;
-        font-size: 13px;
+        font-size: var(--font-size-sm);
         line-height: 1.8;
     }
 
@@ -408,7 +408,7 @@
     }
 
     .section-heading p {
-        font-size: 12px;
+        font-size: var(--font-size-xs);
     }
 
     .cities-grid {
@@ -435,23 +435,10 @@
     .city-card-content>p {
         min-height: 0;
         margin: 8px 0 15px;
-        font-size: 12px;
+        font-size: var(--font-size-xs);
     }
 
     .city-card-footer {
         padding-top: 13px;
-    }
-}
-
-/* Reduced Motion */
-
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
     }
 }

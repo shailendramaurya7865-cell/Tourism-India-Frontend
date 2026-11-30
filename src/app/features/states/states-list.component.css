@@ -2,7 +2,7 @@
 :host {
   display: block;
   color: #243329;
-  background: #ffffff;
+  background: var(--color-white);
 }
 
 * {
@@ -11,7 +11,7 @@
 
 .states-page {
   min-height: 100vh;
-  background: #ffffff;
+  background: var(--color-white);
 }
 
 /* =========================
@@ -28,8 +28,8 @@
       rgba(243, 190, 100, 0.24),
       transparent 32%
     ),
-    linear-gradient(120deg, #173e32, #286448);
-  color: #ffffff;
+    linear-gradient(120deg, #173e32, var(--color-primary-strong));
+  color: var(--color-white);
 }
 
 .states-hero::after {
@@ -57,9 +57,9 @@
 .eyebrow {
   display: inline-block;
   margin-bottom: 12px;
-  color: #58834e;
-  font-size: 12px;
-  font-weight: 700;
+  color: var(--color-accent);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
   letter-spacing: 2px;
   text-transform: uppercase;
 }
@@ -72,7 +72,7 @@
   max-width: 750px;
   margin: 0 0 18px;
   font-size: clamp(32px, 5vw, 52px);
-  font-weight: 750;
+  font-weight: var(--font-weight-heavy);
   line-height: 1.15;
   letter-spacing: -1.5px;
 }
@@ -81,7 +81,7 @@
   max-width: 650px;
   margin: 0;
   color: #e1eee5;
-  font-size: 16px;
+  font-size: var(--font-size-lg);
   line-height: 1.8;
 }
 
@@ -96,13 +96,13 @@
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 30px;
   background: rgba(255, 255, 255, 0.08);
-  font-size: 14px;
+  font-size: var(--font-size-md);
 }
 
 .count-number {
-  color: #ffffff;
+  color: var(--color-white);
   font-size: 21px;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
 }
 
 /* =========================
@@ -120,21 +120,21 @@
 }
 
 .section-heading .eyebrow {
-  color: #58834e;
+  color: var(--color-accent);
 }
 
 .section-heading h2 {
   margin: 0 0 10px;
   color: #20392c;
   font-size: clamp(26px, 3vw, 36px);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   letter-spacing: -0.8px;
 }
 
 .section-heading p {
   margin: 0;
   color: #68766c;
-  font-size: 15px;
+  font-size: var(--font-size-base);
   line-height: 1.7;
 }
 
@@ -152,8 +152,8 @@
   min-width: 0;
   overflow: hidden;
   border: 1px solid #e8ede7;
-  border-radius: 16px;
-  background: #ffffff;
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
   box-shadow: 0 5px 20px rgba(29, 55, 38, 0.05);
   transition:
     transform 0.25s ease,
@@ -215,8 +215,8 @@
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.45);
   color: #28533b;
-  font-size: 32px;
-  font-weight: 700;
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
 }
 
 /* State Code Badge */
@@ -230,8 +230,8 @@
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.93);
   color: #31543b;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-bold);
 }
 
 /* =========================
@@ -246,7 +246,7 @@
   margin: 0 0 10px;
   color: #263b2d;
   font-size: 21px;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   line-height: 1.4;
 }
 
@@ -254,7 +254,7 @@
   min-height: 72px;
   margin: 0;
   color: #748076;
-  font-size: 14px;
+  font-size: var(--font-size-md);
   line-height: 1.7;
 }
 
@@ -272,8 +272,8 @@
 
 .discover-label {
   color: #477746;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
 }
 
 .state-arrow {
@@ -286,15 +286,15 @@
   border-radius: 50%;
   background: #edf5e9;
   color: #32683b;
-  font-size: 18px;
+  font-size: var(--font-size-xl);
   transition:
     background 0.2s ease,
     color 0.2s ease;
 }
 
 .state-card:hover .state-arrow {
-  background: #286448;
-  color: #ffffff;
+  background: var(--color-primary-strong);
+  color: var(--color-white);
 }
 
 /* =========================
@@ -315,7 +315,7 @@
 
 .status-container p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--font-size-md);
   line-height: 1.7;
 }
 
@@ -337,13 +337,13 @@
   margin-top: 18px;
   padding: 12px 24px;
   border: none;
-  border-radius: 8px;
-  background: #286448;
-  color: #ffffff;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-strong);
+  color: var(--color-white);
   cursor: pointer;
   font: inherit;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
   transition: background 0.2s ease;
 }
 
@@ -398,7 +398,7 @@
   }
 
   .states-hero p {
-    font-size: 14px;
+    font-size: var(--font-size-md);
   }
 
   .states-section {
@@ -428,18 +428,5 @@
 
   .status-container {
     padding: 45px 12px;
-  }
-}
-
-/* Respect reduced motion preferences */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
   }
 }

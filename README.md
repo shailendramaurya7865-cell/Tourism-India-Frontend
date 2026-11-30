@@ -2,6 +2,14 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.2.
 
+## UI and data stack
+
+- Tailwind CSS v4 utilities are enabled through PostCSS; Preflight is omitted to preserve the existing site-wide CSS.
+- Angular Material components use the shared green theme, with Angular CDK overlays for the account menu.
+- Angular Signals manage local UI state and bridge the RxJS authentication stream.
+- RxJS remains the HTTP and async primitive; TanStack Query for Angular manages and caches homepage server data.
+- Admin pages are not migrated to these UI components.
+
 ## Development server
 
 To start a local development server, run:

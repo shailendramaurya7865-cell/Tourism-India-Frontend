@@ -101,16 +101,16 @@
 
 
   <!-- Loading State -->
-  <section class="content-container status-section" *ngIf="loading" aria-live="polite">
+  <section class="content-container status-section" *ngIf="loading()" aria-live="polite">
     <div class="loader"></div>
     <p>Discovering amazing destinations...</p>
   </section>
 
 
   <!-- Error State -->
-  <section class="content-container status-section error-state" *ngIf="!loading && errorMessage" aria-live="polite">
+  <section class="content-container status-section error-state" *ngIf="!loading() && errorMessage()" aria-live="polite">
     <h2>We couldn't load your destinations</h2>
-    <p>{{ errorMessage }}</p>
+    <p>{{ errorMessage() }}</p>
 
     <button class="primary-button" type="button" (click)="retry()">
       Try again
@@ -118,7 +118,7 @@
   </section>
 
   <!-- API-backed Homepage Sections -->
-  <ng-container *ngIf="!loading && !errorMessage">
+  <ng-container *ngIf="!loading() && !errorMessage()">
 
     <!-- Featured Destinations from API -->
     <section class="section section-muted">
@@ -138,8 +138,8 @@
           </a>
         </div>
 
-        <div class="destination-grid" *ngIf="featuredDestinations.length > 0; else noPlaces">
-          <a class="destination-card" *ngFor="let place of (featuredDestinations | slice:0:4)"
+        <div class="destination-grid" *ngIf="featuredDestinations().length > 0; else noPlaces">
+          <a class="destination-card" *ngFor="let place of (featuredDestinations() | slice:0:4)"
             [routerLink]="['/tourist-places', place.id]">
             <div class="destination-image">
               <div class="image-placeholder">
@@ -192,7 +192,7 @@
 
     <!-- Handpicked Destinations -->
     <!-- Uses the same API data instead of a separate hardcoded array -->
-    <section class="section content-container featured-section" *ngIf="featuredDestinations.length > 0">
+    <section class="section content-container featured-section" *ngIf="featuredDestinations().length > 0">
       <div class="section-heading">
         <div>
           <span class="section-eyebrow">HANDPICKED FOR YOU</span>
@@ -205,7 +205,7 @@
 
       <div class="featured-scroller">
 
-        <article class="featured-card" *ngFor="let place of (featuredDestinations | slice:0:6)">
+        <article class="featured-card" *ngFor="let place of (featuredDestinations() | slice:0:6)">
           <div class="featured-content">
             <span class="featured-label">
               {{ place.cityName || 'Explore India' }}
@@ -252,8 +252,8 @@
           </a>
         </div>
 
-        <div class="category-grid" *ngIf="categories.length > 0; else noCategories">
-          <a class="category-card" *ngFor="let category of categories"
+        <div class="category-grid" *ngIf="categories().length > 0; else noCategories">
+          <a class="category-card" *ngFor="let category of categories()"
             [routerLink]="['/explore-category', category.slug]">
             <div class="category-icon" aria-hidden="true">
               {{ getCategoryIcon(category.name) }}

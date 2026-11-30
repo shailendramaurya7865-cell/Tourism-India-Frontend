@@ -2,18 +2,17 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 
-import {
-  AuthService,
-  LoginResponse
-} from '../../core/services/auth.service';
+import { AuthService, LoginResponse } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, MatFormFieldModule, MatInputModule],
   templateUrl: './login.component.html',
-  styleUrl: './login.component.css'
+  styleUrl: './login.component.css',
 })
 export class LoginComponent implements OnInit {
   private readonly router = inject(Router);
@@ -67,12 +66,12 @@ export class LoginComponent implements OnInit {
           void this.router.navigateByUrl('/');
         }
       },
-      error: error => {
+      error: (error) => {
         this.loading = false;
         this.hasError = true;
         this.message = this.getLoginErrorMessage(error);
         console.error('Password login failed:', error);
-      }
+      },
     });
   }
 

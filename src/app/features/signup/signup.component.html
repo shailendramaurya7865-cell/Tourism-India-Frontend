@@ -16,25 +16,35 @@
       </div>
 
       <form class="auth-form" (ngSubmit)="submitSignup()">
-        <div class="name-fields">
+        <div class="name-fields grid grid-cols-2 gap-3.5 max-[520px]:grid-cols-1 max-[520px]:gap-2.5">
           <div class="form-field">
-            <label for="firstName">First name</label>
-            <input id="firstName" class="text-input" type="text" name="firstName" [(ngModel)]="firstName" autocomplete="given-name" placeholder="First name" required />
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>First name</mat-label>
+              <input matInput id="firstName" type="text" name="firstName" [(ngModel)]="firstName" autocomplete="given-name" placeholder="First name" required />
+            </mat-form-field>
           </div>
           <div class="form-field">
-            <label for="lastName">Last name</label>
-            <input id="lastName" class="text-input" type="text" name="lastName" [(ngModel)]="lastName" autocomplete="family-name" placeholder="Last name" required />
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>Last name</mat-label>
+              <input matInput id="lastName" type="text" name="lastName" [(ngModel)]="lastName" autocomplete="family-name" placeholder="Last name" required />
+            </mat-form-field>
           </div>
         </div>
 
-        <label for="email">Email address</label>
-        <input id="email" class="text-input" type="email" name="email" [(ngModel)]="email" autocomplete="email" placeholder="you@example.com" required />
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Email address</mat-label>
+          <input matInput id="email" type="email" name="email" [(ngModel)]="email" autocomplete="email" placeholder="you@example.com" required />
+        </mat-form-field>
 
-        <label for="password">Password</label>
-        <input id="password" class="text-input" type="password" name="password" [(ngModel)]="password" autocomplete="new-password" placeholder="Create a password" required />
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Password</mat-label>
+          <input matInput id="password" type="password" name="password" [(ngModel)]="password" autocomplete="new-password" placeholder="Create a password" required />
+        </mat-form-field>
 
-        <label for="confirmPassword">Confirm password</label>
-        <input id="confirmPassword" class="text-input" type="password" name="confirmPassword" [(ngModel)]="confirmPassword" autocomplete="new-password" placeholder="Re-enter your password" required />
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Confirm password</mat-label>
+          <input matInput id="confirmPassword" type="password" name="confirmPassword" [(ngModel)]="confirmPassword" autocomplete="new-password" placeholder="Re-enter your password" required />
+        </mat-form-field>
 
         <button type="submit" class="primary-button" [disabled]="loading">
           {{ loading ? 'Creating account...' : 'Sign up' }}

@@ -4,23 +4,19 @@
   z-index: 1000;
   width: 100%;
   background: rgba(255, 255, 255, 0.97);
-  border-bottom: 1px solid var(--color-border, #e5ebe5);
+  border-bottom: 1px solid var(--color-border);
   backdrop-filter: blur(12px);
 }
 
 .navbar-inner {
   min-height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--color-text, #20302b);
+  color: var(--color-text);
   text-decoration: none;
   flex-shrink: 0;
 }
@@ -30,15 +26,15 @@
   height: 42px;
   display: grid;
   place-items: center;
-  border-radius: 12px;
-  background: #edf5ed;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-light);
   font-size: 25px;
 }
 
 .brand-name {
   font-family: var(--font-heading, sans-serif);
-  font-size: 20px;
-  font-weight: 800;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-extrabold);
   letter-spacing: -0.6px;
 }
 
@@ -50,15 +46,15 @@
 
 .nav-links a {
   color: #59675e;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
-  color: var(--color-primary, #287653);
+  color: var(--color-primary);
 }
 
 .nav-links .nav-cta {
@@ -66,14 +62,14 @@
   align-items: center;
   gap: 9px;
   padding: 11px 17px;
-  border-radius: 8px;
-  color: #fff;
-  background: var(--color-primary, #287653);
+  border-radius: var(--radius-sm);
+  color: var(--color-white);
+  background: var(--color-primary);
 }
 
 .nav-links .nav-cta:hover {
-  color: #fff;
-  background: var(--color-primary-dark, #1c5d40);
+  color: var(--color-white);
+  background: var(--color-primary-dark);
 }
 
 .nav-cta span {
@@ -85,9 +81,9 @@
   width: 42px;
   height: 42px;
   padding: 10px;
-  border: 1px solid var(--color-border, #e5ebe5);
-  border-radius: 8px;
-  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
 }
 
 .menu-toggle span {
@@ -95,7 +91,7 @@
   height: 2px;
   margin: 4px 0;
   border-radius: 2px;
-  background: #20302b;
+  background: var(--color-text);
 }
 
 @media (max-width: 760px) {
@@ -104,7 +100,7 @@
   }
 
   .brand-name {
-    font-size: 18px;
+    font-size: var(--font-size-xl);
   }
 
   .menu-toggle {
@@ -120,8 +116,8 @@
     align-items: stretch;
     gap: 0;
     padding: 10px 24px 20px;
-    border-bottom: 1px solid var(--color-border, #e5ebe5);
-    background: #fff;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-white);
     box-shadow: 0 12px 20px rgba(25, 53, 38, 0.06);
   }
 
@@ -147,7 +143,7 @@
   }
 
   .brand-name {
-    font-size: 16px;
+    font-size: var(--font-size-lg);
   }
 
   .brand-mark {
@@ -169,9 +165,9 @@
   align-items: center;
   justify-content: center;
   padding: 10px 16px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 700;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
   text-decoration: none;
   transition:
     background 0.2s ease,
@@ -180,28 +176,28 @@
 }
 
 .nav-links .auth-links .login-link {
-  color: var(--color-primary, #287653);
+  color: var(--color-primary);
   background: transparent;
-  border: 1px solid var(--color-border, #e5ebe5);
+  border: 1px solid var(--color-border);
 }
 
 .nav-links .auth-links .login-link:hover,
 .nav-links .auth-links .login-link.active {
-  color: var(--color-primary-dark, #1c5d40);
-  background: #edf5ed;
-  border-color: var(--color-primary, #287653);
+  color: var(--color-primary-dark);
+  background: var(--color-primary-light);
+  border-color: var(--color-primary);
 }
 
 .nav-links .auth-links .signup-link {
-  color: #fff;
-  background: var(--color-primary, #287653);
-  border: 1px solid var(--color-primary, #287653);
+  color: var(--color-white);
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
 }
 
 .nav-links .auth-links .signup-link:hover {
-  color: #fff;
-  background: var(--color-primary-dark, #1c5d40);
-  border-color: var(--color-primary-dark, #1c5d40);
+  color: var(--color-white);
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
 }
 
 /* Authentication actions on mobile */
@@ -244,7 +240,7 @@
   padding: 3px;
   border: 1px solid #e5e7eb;
   border-radius: 999px;
-  background: #ffffff;
+  background: var(--color-white);
   color: #24352b;
   cursor: pointer;
 }
@@ -267,73 +263,31 @@
 
 .profile-initials {
   color: #245d3c;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
 }
 
 .profile-chevron {
   padding-right: 8px;
-  font-size: 18px;
-}
-
-.profile-dropdown {
-  position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  z-index: 1000;
-  width: 250px;
-  padding: 8px;
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
-  background: #ffffff;
-  box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+  font-size: var(--font-size-xl);
 }
 
 .profile-dropdown-user {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  padding: 12px;
+  align-items: flex-start;
   overflow-wrap: anywhere;
-  border-bottom: 1px solid #edf0ed;
+  cursor: default;
 }
 
 .profile-dropdown-user strong {
   color: #213a2a;
-  font-size: 14px;
+  font-size: var(--font-size-md);
 }
 
 .profile-dropdown-user span {
   color: #6b7280;
-  font-size: 12px;
-}
-
-.profile-dropdown > a,
-.profile-dropdown .logout-button {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 12px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: #374151;
-  font: inherit;
-  font-size: 14px;
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.profile-dropdown > a:hover,
-.profile-dropdown .logout-button:hover {
-  background: #f1f7f2;
-  color: #245d3c;
-}
-
-.profile-dropdown .logout-button:disabled {
-  opacity: 0.6;
-  cursor: wait;
+  font-size: var(--font-size-xs);
 }
 
 /* Keep the profile menu inside the mobile navigation */
@@ -346,9 +300,4 @@
     width: 100%;
   }
 
-  .profile-dropdown {
-    right: auto;
-    left: 0;
-    width: min(280px, 100%);
-  }
 }

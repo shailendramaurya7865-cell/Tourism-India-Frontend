@@ -13,7 +13,7 @@
 
 .back-home {
   color: #39734c;
-  font-size: 14px;
+  font-size: var(--font-size-md);
   text-decoration: none;
 }
 
@@ -27,8 +27,8 @@
 
 .eyebrow {
   color: #52825d;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
   letter-spacing: 2px;
 }
 
@@ -46,9 +46,9 @@
 
 .profile-card {
   padding: 30px;
-  border: 1px solid #e5ebe5;
+  border: 1px solid var(--color-border);
   border-radius: 20px;
-  background: #ffffff;
+  background: var(--color-white);
   box-shadow: 0 10px 30px rgb(27 65 39 / 5%);
 }
 
@@ -70,7 +70,7 @@
   background: #e7f2e9;
   color: #28603c;
   font-size: 28px;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
 }
 
 .avatar img {
@@ -97,8 +97,8 @@
   border-radius: 20px;
   background: #edf6ef;
   color: #316b44;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
 }
 
 .profile-divider {
@@ -110,7 +110,7 @@
 .profile-card h3 {
   margin: 0 0 20px;
   color: #263d2e;
-  font-size: 18px;
+  font-size: var(--font-size-xl);
 }
 
 .profile-details {
@@ -126,24 +126,24 @@
   min-width: 0;
   padding: 15px;
   border: 1px solid #edf0ed;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
 }
 
 .detail-item span {
   color: #747e75;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
 }
 
 .detail-item strong {
   color: #283d2e;
-  font-size: 14px;
+  font-size: var(--font-size-md);
   overflow-wrap: anywhere;
 }
 
 .profile-note {
   margin: 22px 0 0;
   color: #6b756d;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   line-height: 1.7;
 }
 
@@ -163,21 +163,21 @@
   padding: 0 18px;
   border-radius: 10px;
   font: inherit;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
   text-decoration: none;
   cursor: pointer;
 }
 
 .secondary-button {
   border: 1px solid #d9e5da;
-  background: #ffffff;
+  background: var(--color-white);
   color: #326b44;
 }
 
 .logout-button {
   border: 1px solid #a93c3c;
-  background: #ffffff;
+  background: var(--color-white);
   color: #a93c3c;
 }
 

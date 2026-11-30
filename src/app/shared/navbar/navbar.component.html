@@ -1,12 +1,12 @@
 <header class="navbar">
-  <div class="container navbar-inner">
+  <div class="container navbar-inner flex items-center justify-between gap-6">
     <a class="brand" routerLink="/" (click)="closeMobileMenu()" aria-label="Tourism India home">
 
       <span class="brand-mark">🪷</span>
       <span class="brand-name">Tourism India</span>
     </a>
 
-    <button class="menu-toggle" type="button" (click)="toggleMobileMenu()" [attr.aria-expanded]="mobileMenuOpen"
+    <button class="menu-toggle" type="button" (click)="toggleMobileMenu()" [attr.aria-expanded]="mobileMenuOpen()"
       aria-label="Toggle navigation menu">
 
       <span></span>
@@ -14,7 +14,7 @@
       <span></span>
     </button>
 
-    <nav class="nav-links" [class.open]="mobileMenuOpen" aria-label="Main navigation">
+    <nav class="nav-links" [class.open]="mobileMenuOpen()" aria-label="Main navigation">
 
       <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
         (click)="closeMobileMenu()">
@@ -38,12 +38,18 @@
       </a>
 
       <div class="auth-links">
-        <ng-container *ngIf="currentUser$ | async as user; else loggedOut">
+        <ng-container *ngIf="currentUser() as user; else loggedOut">
 
           <div class="profile-menu-container">
 
-            <button class="profile-trigger" type="button" (click)="toggleProfileMenu()"
-              [attr.aria-expanded]="profileMenuOpen" aria-label="Open profile menu">
+            <button
+              class="profile-trigger"
+              type="button"
+              [matMenuTriggerFor]="profileMenu"
+              (menuOpened)="profileMenuOpen.set(true)"
+              (menuClosed)="profileMenuOpen.set(false)"
+              [attr.aria-expanded]="profileMenuOpen()"
+              aria-label="Open profile menu">
 
               <img *ngIf="user.picture || user.profileImgUrl" class="profile-avatar"
                 [src]="user.picture || user.profileImgUrl" alt="" referrerpolicy="no-referrer" />
@@ -55,26 +61,24 @@
               <span class="profile-chevron" aria-hidden="true">⌄</span>
             </button>
 
-            <div class="profile-dropdown" *ngIf="profileMenuOpen">
-
-              <div class="profile-dropdown-user">
+            <mat-menu #profileMenu="matMenu" panelClass="profile-dropdown-panel">
+              <button mat-menu-item disabled class="profile-dropdown-user">
                 <strong>
                   {{ user.name || ((user.firstName || '') + ' ' + (user.lastName || '')).trim() || user.email }}
                 </strong>
                 <span>{{ user.email }}</span>
-              </div>
-
-              <a routerLink="/profile" routerLinkActive="active" (click)="closeMobileMenu()">
-                <span aria-hidden="true">👤</span>
-                Manage Profile
-              </a>
-
-              <button type="button" class="logout-button" [disabled]="loggingOut" (click)="logout()">
-                <span aria-hidden="true">↪</span>
-                {{ loggingOut ? 'Signing out...' : 'Logout' }}
               </button>
 
-            </div>
+              <a mat-menu-item routerLink="/profile" (click)="closeMobileMenu()">
+                <span aria-hidden="true">👤</span>
+                <span>Manage Profile</span>
+              </a>
+
+              <button mat-menu-item type="button" [disabled]="loggingOut()" (click)="logout()">
+                <span aria-hidden="true">↪</span>
+                <span>{{ loggingOut() ? 'Signing out...' : 'Logout' }}</span>
+              </button>
+            </mat-menu>
           </div>
 
         </ng-container>

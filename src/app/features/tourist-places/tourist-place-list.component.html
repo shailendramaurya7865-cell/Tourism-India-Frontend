@@ -1,183 +1,153 @@
-<main class="tourist-places-page">
-
-  <!-- Hero Section -->
-  <section class="places-hero">
-    <div class="places-hero-content">
-
-      <span class="eyebrow">DISCOVER INCREDIBLE INDIA</span>
-
+<main class="public-catalog-page">
+  <section class="catalog-banner catalog-banner--places">
+    <div class="catalog-banner-content">
       <h1>Explore India's Tourist Places</h1>
+      <p>Discover remarkable landmarks, cultural treasures, and unforgettable destinations.</p>
+    </div>
+  </section>
 
-      <p>
-        Discover magnificent monuments, ancient temples, peaceful landscapes
-        and unforgettable destinations across India.
-      </p>
+  <div class="catalog-layout">
+    <aside class="catalog-sidebar" aria-label="Tourist place filters">
+      <h2>Filter places</h2>
+      <label class="catalog-search">
+        <span aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          placeholder="Search places..."
+          aria-label="Search tourist places"
+          [(ngModel)]="searchTerm"
+        />
+      </label>
 
-      <!-- Place Count -->
+      <div class="catalog-filter-columns">
+        <section class="catalog-filter-group">
+          <h3>Region</h3>
+          <label class="catalog-filter-option"><input type="checkbox" /> North</label>
+          <label class="catalog-filter-option"><input type="checkbox" /> South</label>
+          <label class="catalog-filter-option"><input type="checkbox" /> Central</label>
+          <label class="catalog-filter-option"><input type="checkbox" /> East</label>
+          <label class="catalog-filter-option"><input type="checkbox" /> West</label>
+        </section>
+
+        <section class="catalog-filter-group">
+          <h3>Themes</h3>
+          <label class="catalog-filter-option"><input type="checkbox" /> Beaches</label>
+          <label class="catalog-filter-option"><input type="checkbox" /> Mountains</label>
+          <label class="catalog-filter-option"><input type="checkbox" /> Heritage</label>
+          <label class="catalog-filter-option"><input type="checkbox" /> Wildlife</label>
+        </section>
+      </div>
+    </aside>
+
+    <section class="catalog-main" aria-labelledby="places-heading">
+      <header class="catalog-results-heading">
+        <h2 id="places-heading">
+          Tourist Places <span>({{ totalElements }})</span>
+        </h2>
+        <label class="catalog-sort">
+          Sort by
+          <select [(ngModel)]="sortBy" aria-label="Sort tourist places">
+            <option value="name-asc">Name: A to Z</option>
+            <option value="name-desc">Name: Z to A</option>
+          </select>
+        </label>
+      </header>
+
+      <div class="status-container" *ngIf="loading" aria-live="polite">
+        <div class="loader"></div>
+        <p>Discovering amazing places across India...</p>
+      </div>
+
+      <div class="status-container error-state" *ngIf="!loading && errorMessage" aria-live="polite">
+        <div class="status-icon" aria-hidden="true">!</div>
+        <h3>We couldn't load the tourist places</h3>
+        <p>{{ errorMessage }}</p>
+        <button type="button" class="retry-button" (click)="retry()">Try Again</button>
+      </div>
+
       <div
-        class="place-count"
-        *ngIf="!loading && !errorMessage && touristPlaces.length > 0"
+        class="status-container empty-state"
+        *ngIf="!loading && !errorMessage && totalElements === 0"
       >
-        <span class="count-number">{{ touristPlaces.length }}</span>
-        <span>
-          {{ touristPlaces.length === 1 ? 'Place' : 'Places' }} to explore
-        </span>
+        <div class="status-icon" aria-hidden="true">⌕</div>
+        <h3>No tourist places available</h3>
+        <p>There are currently no tourist places to display. Please check again later.</p>
       </div>
 
-    </div>
-  </section>
-
-  <!-- Tourist Places Listing -->
-  <section class="places-section">
-
-    <!-- Section Heading -->
-    <div class="section-heading">
-      <div>
-        <span class="eyebrow">FIND YOUR NEXT DESTINATION</span>
-
-        <h2>Explore Tourist Places</h2>
-
-        <p>
-          Discover India's historic monuments, cultural landmarks,
-          temples and breathtaking destinations.
-        </p>
-      </div>
-    </div>
-
-    <!-- Loading State -->
-    <div
-      class="status-container"
-      *ngIf="loading"
-      aria-live="polite"
-    >
-      <div class="loader"></div>
-      <p>Discovering amazing places across India...</p>
-    </div>
-
-    <!-- Error State -->
-    <div
-      class="status-container error-state"
-      *ngIf="!loading && errorMessage"
-      aria-live="polite"
-    >
-      <div class="status-icon" aria-hidden="true">!</div>
-
-      <h3>We couldn't load the tourist places</h3>
-
-      <p>{{ errorMessage }}</p>
-
-      <button
-        type="button"
-        class="retry-button"
-        (click)="retry()"
-      >
-        Try Again
-      </button>
-    </div>
-
-    <!-- Empty State -->
-    <div
-      class="status-container empty-state"
-      *ngIf="!loading && !errorMessage && touristPlaces.length === 0"
-    >
-      <div class="status-icon" aria-hidden="true">⌕</div>
-
-      <h3>No tourist places available</h3>
-
-      <p>
-        There are currently no tourist places to display.
-        Please check again later.
-      </p>
-    </div>
-
-    <!-- Tourist Places Grid -->
-    <div
-      class="places-grid"
-      *ngIf="!loading && !errorMessage && touristPlaces.length > 0"
-    >
-
-      <article
-        class="place-card"
-        *ngFor="let place of touristPlaces"
-        [attr.data-place-id]="place.id"
-        [routerLink]="['/tourist-places', place.id]"
-        role="link"
-        tabindex="0"
-      >
-
-        <!-- Place Image -->
-        <div class="place-card-image">
-
-          <img
-            *ngIf="place.imageUrl"
-            [src]="place.imageUrl"
-            [alt]="place.title"
-            loading="lazy"
-          />
-
-          <!-- Image Placeholder -->
-          <div
-            class="place-image-placeholder"
-            *ngIf="!place.imageUrl"
+      <ng-container *ngIf="!loading && !errorMessage && totalElements > 0">
+        <div class="places-grid" *ngIf="visibleTouristPlaces.length > 0; else noPlaceMatches">
+          <article
+            class="place-card"
+            *ngFor="let place of visibleTouristPlaces"
+            [attr.data-place-id]="place.id"
+            [routerLink]="['/tourist-places', place.id]"
+            role="link"
+            tabindex="0"
           >
-            <span>
-              {{ getTouristPlacesInitials(place.title) }}
-            </span>
-          </div>
+            <div class="place-card-image">
+              <img
+                *ngIf="place.imageUrl"
+                [src]="place.imageUrl"
+                [alt]="place.title"
+                loading="lazy"
+              />
+              <div class="place-image-placeholder" *ngIf="!place.imageUrl"></div>
+              <h3 class="place-card-title">{{ place.title }}</h3>
+            </div>
+          </article>
+        </div>
 
-          <!-- Rating -->
-          <span
-            class="place-rating"
-            *ngIf="place.avgRating != null && place.avgRating > 0"
-          >
-            <span aria-hidden="true">★</span>
-            {{ place.avgRating | number:'1.1-1' }}
+        <ng-template #noPlaceMatches>
+          <p class="catalog-empty-search">No places match your search. Try another name.</p>
+        </ng-template>
+
+        <footer class="catalog-pagination" *ngIf="totalPages > 0">
+          <span>
+            Showing {{ currentPage * pageSize + 1 }}–{{
+              Math.min((currentPage + 1) * pageSize, totalElements)
+            }}
+            of {{ totalElements }} places
           </span>
-
-        </div>
-
-        <!-- Place Information -->
-        <div class="place-card-content">
-
-          <!-- Location -->
-          <div class="place-location">
-            <span aria-hidden="true">⌖</span>
-
-            <span>
-              {{ place.cityName || 'India' }}
-
-              <ng-container *ngIf="place.stateName">
-                , {{ place.stateName }}
-              </ng-container>
-            </span>
+          <div class="catalog-pagination-controls" aria-label="Tourist place pages">
+            <label class="catalog-page-size">
+              Per page
+              <select
+                [ngModel]="pageSize"
+                (ngModelChange)="changePageSize($event)"
+                aria-label="Places per page"
+              >
+                <option *ngFor="let size of pageSizeOptions" [ngValue]="size">{{ size }}</option>
+              </select>
+            </label>
+            <button
+              type="button"
+              aria-label="Previous page"
+              [disabled]="currentPage === 0 || loading"
+              (click)="goToPage(currentPage - 1)"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              *ngFor="let page of pages"
+              [class.active]="currentPage === page"
+              [attr.aria-current]="currentPage === page ? 'page' : null"
+              [disabled]="loading"
+              (click)="goToPage(page)"
+            >
+              {{ page + 1 }}
+            </button>
+            <button
+              type="button"
+              aria-label="Next page"
+              [disabled]="currentPage >= totalPages - 1 || loading"
+              (click)="goToPage(currentPage + 1)"
+            >
+              ›
+            </button>
           </div>
-
-          <!-- Title -->
-          <h3>{{ place.title }}</h3>
-
-          <!-- Description -->
-          <p class="place-description">
-            {{ place.slug }}
-          </p>
-
-          <!-- Card Footer -->
-          <div class="place-card-footer">
-
-            <span class="discover-label">
-              Explore destination
-            </span>
-
-            <span class="place-arrow" aria-hidden="true">
-              ↗
-            </span>
-
-          </div>
-
-        </div>
-      </article>
-
-    </div>
-
-  </section>
-
+        </footer>
+      </ng-container>
+    </section>
+  </div>
 </main>

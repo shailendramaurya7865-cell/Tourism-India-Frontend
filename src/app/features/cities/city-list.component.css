@@ -125,23 +125,21 @@
 
 .cities-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
 }
 
 /* City Card */
 
 .city-card {
-    display: flex;
     min-width: 0;
     overflow: hidden;
-    flex-direction: column;
     border: 1px solid #e7ece7;
-    border-radius: var(--radius-lg);
+    border-radius: 12px;
     color: inherit;
-    background: var(--color-white);
+    background: #19382b;
     cursor: pointer;
-    box-shadow: 0 4px 18px rgba(25, 53, 38, 0.035);
+    box-shadow: 0 4px 14px rgba(25, 53, 38, 0.07);
     transition:
         transform 0.25s ease,
         border-color 0.25s ease,
@@ -149,7 +147,7 @@
 }
 
 .city-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-3px);
     border-color: #bdd5bf;
     box-shadow: 0 14px 30px rgba(25, 53, 38, 0.1);
 }
@@ -163,7 +161,7 @@
 
 .city-card-image {
     position: relative;
-    height: 235px;
+    height: 148px;
     overflow: hidden;
     background: #e6ede5;
 }
@@ -186,18 +184,33 @@
     justify-content: center;
     width: 100%;
     height: 100%;
-    color: #4b795c;
     background: linear-gradient(135deg, #e2eddf, #cbdcc9);
-    font-size: 48px;
-    font-weight: var(--font-weight-extrabold);
 }
 
 .city-image-shade {
     position: absolute;
-    inset: 45% 0 0;
+    inset: 30% 0 0;
     pointer-events: none;
     background: linear-gradient(transparent,
-            rgba(10, 30, 20, 0.28));
+            rgba(10, 30, 20, 0.82));
+}
+
+.city-card-title {
+    position: absolute;
+    z-index: 1;
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0;
+    color: #fff;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
 }
 
 /* State Badge */
@@ -357,19 +370,19 @@
 
 /* Tablet */
 
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
     .cities-section {
         padding-top: 55px;
         padding-bottom: 60px;
     }
 
     .cities-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
     }
 
     .city-card-image {
-        height: 225px;
+        height: 140px;
     }
 }
 
@@ -413,7 +426,7 @@
 
     .cities-grid {
         grid-template-columns: 1fr;
-        gap: 17px;
+        gap: 14px;
     }
 
     .city-card {
@@ -421,7 +434,7 @@
     }
 
     .city-card-image {
-        height: 220px;
+        height: 190px;
     }
 
     .city-card-content {

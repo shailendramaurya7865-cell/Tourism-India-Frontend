@@ -1,5 +1,4 @@
 <main class="home-page">
-
   <!-- Hero Banner -->
   <section class="hero">
     <div class="hero-overlay"></div>
@@ -13,24 +12,35 @@
       </h1>
 
       <p>
-        From timeless monuments to breathtaking landscapes,
-        discover the places that make India extraordinary.
+        From timeless monuments to breathtaking landscapes, discover the places that make India
+        extraordinary.
       </p>
 
       <form class="search-box" (submit)="$event.preventDefault()" role="search">
         <span class="search-icon" aria-hidden="true">⌕</span>
 
-        <input type="search" placeholder="Search states, cities or places..." aria-label="Search destinations" />
+        <input
+          type="search"
+          placeholder="Search states, cities or places..."
+          aria-label="Search destinations"
+        />
 
-        <button type="submit" routerLink="/tourist-places">
-          Search
-        </button>
+        <button type="submit" routerLink="/tourist-places">Search</button>
       </form>
 
-      <a class="hero-button" routerLink="/tourist-places">
-        Explore Destinations
-        <span aria-hidden="true">→</span>
-      </a>
+      <nav class="hero-categories" aria-label="Popular travel categories">
+        <a
+          *ngFor="let category of heroCategories()"
+          [routerLink]="['/explore-category', category.slug]"
+          class="hero-category"
+        >
+          <span aria-hidden="true">{{ getCategoryIcon(category.name) }}</span>
+          {{ category.name }}
+        </a>
+        <a class="hero-category hero-category-all" routerLink="/tourist-places">
+          All places <span aria-hidden="true">→</span>
+        </a>
+      </nav>
 
       <div class="hero-highlights">
         <span>✦ Rich heritage</span>
@@ -42,27 +52,21 @@
 
   <!-- Explore India -->
   <section class="section content-container">
-    <div class="section-heading">
-      <div>
-        <span class="section-eyebrow">YOUR JOURNEY STARTS HERE</span>
+    <div class="section-heading section-heading-inline">
+      <div class="section-title">
         <h2>Explore India</h2>
-        <p>
-          Choose your way to discover the incredible diversity of India.
-        </p>
+        <p>Choose a way to discover the places, culture, and stories of India.</p>
       </div>
+      <a routerLink="/tourist-places" class="view-all">View all</a>
     </div>
 
     <div class="explore-grid">
-
       <a class="explore-card" routerLink="/states">
         <div class="explore-icon icon-saffron" aria-hidden="true">⌖</div>
 
         <div class="explore-card-content">
           <h3>Explore States</h3>
-          <p>
-            Discover India's diverse regions, traditions, landscapes
-            and cultural heritage.
-          </p>
+          <p>Discover India's diverse regions, traditions, landscapes and cultural heritage.</p>
         </div>
 
         <span class="explore-arrow" aria-hidden="true">↗</span>
@@ -73,10 +77,7 @@
 
         <div class="explore-card-content">
           <h3>Explore Cities</h3>
-          <p>
-            Experience vibrant cities, local flavours, famous landmarks
-            and hidden gems.
-          </p>
+          <p>Experience vibrant cities, local flavours, famous landmarks and hidden gems.</p>
         </div>
 
         <span class="explore-arrow" aria-hidden="true">↗</span>
@@ -87,18 +88,13 @@
 
         <div class="explore-card-content">
           <h3>Explore Destinations</h3>
-          <p>
-            Find historic monuments, peaceful escapes, temples
-            and unforgettable attractions.
-          </p>
+          <p>Find historic monuments, peaceful escapes, temples and unforgettable attractions.</p>
         </div>
 
         <span class="explore-arrow" aria-hidden="true">↗</span>
       </a>
-
     </div>
   </section>
-
 
   <!-- Loading State -->
   <section class="content-container status-section" *ngIf="loading()" aria-live="polite">
@@ -106,52 +102,47 @@
     <p>Discovering amazing destinations...</p>
   </section>
 
-
   <!-- Error State -->
-  <section class="content-container status-section error-state" *ngIf="!loading() && errorMessage()" aria-live="polite">
+  <section
+    class="content-container status-section error-state"
+    *ngIf="!loading() && errorMessage()"
+    aria-live="polite"
+  >
     <h2>We couldn't load your destinations</h2>
     <p>{{ errorMessage() }}</p>
 
-    <button class="primary-button" type="button" (click)="retry()">
-      Try again
-    </button>
+    <button class="primary-button" type="button" (click)="retry()">Try again</button>
   </section>
 
   <!-- API-backed Homepage Sections -->
   <ng-container *ngIf="!loading() && !errorMessage()">
-
     <!-- Featured Destinations from API -->
     <section class="section section-muted">
       <div class="content-container">
-
         <div class="section-heading section-heading-inline">
-          <div>
-            <span class="section-eyebrow">PLACES YOU'LL LOVE</span>
+          <div class="section-title">
             <h2>Popular Destinations</h2>
-            <p>
-              Start with some of India's most remarkable places.
-            </p>
+            <p>Start with some of India's most remarkable places.</p>
           </div>
 
-          <a routerLink="/tourist-places" class="view-all">
-            View All <span aria-hidden="true">→</span>
-          </a>
+          <a routerLink="/tourist-places" class="view-all">View all</a>
         </div>
 
         <div class="destination-grid" *ngIf="featuredDestinations().length > 0; else noPlaces">
-          <a class="destination-card" *ngFor="let place of (featuredDestinations() | slice:0:4)"
-            [routerLink]="['/tourist-places', place.id]">
+          <a
+            class="destination-card"
+            *ngFor="let place of featuredDestinations() | slice: 0 : 4"
+            [routerLink]="['/tourist-places', place.id]"
+          >
             <div class="destination-image">
               <div class="image-placeholder">
                 <span aria-hidden="true">✧</span>
               </div>
 
               <span class="rating" *ngIf="place.avgRating != null">
-                ★ {{ place.avgRating | number:'1.1-1' }}
+                ★ {{ place.avgRating | number: '1.1-1' }}
 
-                <ng-container *ngIf="place != null">
-                  ({{ place.reviewCount }})
-                </ng-container>
+                <ng-container *ngIf="place != null"> ({{ place.reviewCount }}) </ng-container>
               </span>
 
               <div class="destination-image-shade"></div>
@@ -161,17 +152,12 @@
               <span class="destination-location">
                 <span aria-hidden="true">⌖</span>
                 {{ place.cityName || 'India' }}
-                <ng-container *ngIf="place.stateName">
-                  , {{ place.stateName }}
-                </ng-container>
+                <ng-container *ngIf="place.stateName"> , {{ place.stateName }} </ng-container>
               </span>
 
               <h3>{{ place.title }}</h3>
 
-              <p>
-                Discover {{ place.title }} and experience
-                the beauty of India.
-              </p>
+              <p>Discover {{ place.title }} and experience the beauty of India.</p>
 
               <span class="card-link">
                 Explore destination
@@ -182,53 +168,64 @@
         </div>
 
         <ng-template #noPlaces>
-          <p class="empty-message">
-            No popular destinations are available right now.
-          </p>
+          <p class="empty-message">No popular destinations are available right now.</p>
         </ng-template>
-
       </div>
     </section>
 
     <!-- Handpicked Destinations -->
     <!-- Uses the same API data instead of a separate hardcoded array -->
-    <section class="section content-container featured-section" *ngIf="featuredDestinations().length > 0">
-      <div class="section-heading">
-        <div>
-          <span class="section-eyebrow">HANDPICKED FOR YOU</span>
+    <section
+      class="section content-container featured-section"
+      *ngIf="featuredDestinations().length > 0"
+    >
+      <div class="section-heading section-heading-inline">
+        <div class="section-title">
           <h2>Featured Destinations</h2>
-          <p>
-            Let these incredible places inspire your next adventure.
-          </p>
+          <p>Handpicked places to inspire your next adventure.</p>
         </div>
+        <a routerLink="/tourist-places" class="view-all">View all</a>
       </div>
 
-      <div class="featured-scroller">
-
-        <article class="featured-card" *ngFor="let place of (featuredDestinations() | slice:0:6)">
-          <div class="featured-content">
-            <span class="featured-label">
-              {{ place.cityName || 'Explore India' }}
-            </span>
-            <h3>{{ place.title }}</h3>
-
-            <p>
-              Discover {{ place.title }} and explore the
-              culture and beauty of this destination.
-            </p>
-
-            <a class="featured-button" [routerLink]="['/tourist-places', place.id]">
-              Explore <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </article>
-
+      <div class="featured-carousel">
+        <button
+          class="featured-control featured-control-previous"
+          type="button"
+          aria-label="Previous destinations"
+          (click)="scrollFeatured(-1)"
+        >
+          ‹
+        </button>
+        <div class="featured-scroller" #featuredScroller aria-label="Featured destinations">
+          <article
+            class="featured-card"
+            *ngFor="let place of featuredDestinations() | slice: 0 : 6"
+          >
+            <img *ngIf="place.imageUrl" class="featured-image" [src]="place.imageUrl" alt="" />
+            <div class="featured-content">
+              <span class="featured-label">{{ place.cityName || 'Explore India' }}</span>
+              <h3>{{ place.title }}</h3>
+              <p>
+                Discover {{ place.title }} and explore the culture and beauty of this destination.
+              </p>
+              <a class="featured-button" [routerLink]="['/tourist-places', place.id]">
+                Explore <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+        <button
+          class="featured-control featured-control-next"
+          type="button"
+          aria-label="Next destinations"
+          (click)="scrollFeatured(1)"
+        >
+          ›
+        </button>
       </div>
 
       <p class="scroll-hint">
-        <span aria-hidden="true">←</span>
-        Scroll to discover more
-        <span aria-hidden="true">→</span>
+        Use the arrows to browse destinations. The list advances every 3 seconds.
       </p>
     </section>
 
@@ -236,25 +233,22 @@
 
     <section class="section section-muted">
       <div class="content-container">
-
         <div class="section-heading section-heading-inline">
-          <div>
-            <span class="section-eyebrow">FIND YOUR KIND OF INDIA</span>
-            <h2>Explore by Category</h2>
-            <p>
-              What kind of experience are you looking for?
-            </p>
+          <div class="section-title">
+            <h2>Find Your Kind of India</h2>
+            <p>From ancient heritage to wild landscapes, choose your next experience.</p>
           </div>
 
-          <a routerLink="/tourist-places" class="view-all">
-            All Destinations
-            <span aria-hidden="true">→</span>
-          </a>
+          <a routerLink="/tourist-places" class="view-all">View all</a>
         </div>
 
         <div class="category-grid" *ngIf="categories().length > 0; else noCategories">
-          <a class="category-card" *ngFor="let category of categories()"
-            [routerLink]="['/explore-category', category.slug]">
+          <a
+            class="category-card"
+            *ngFor="let category of categories(); let index = index"
+            [routerLink]="['/explore-category', category.slug]"
+            [attr.data-tone]="index % 6"
+          >
             <div class="category-icon" aria-hidden="true">
               {{ getCategoryIcon(category.name) }}
             </div>
@@ -263,10 +257,7 @@
               <h3>{{ category.name }}</h3>
 
               <p>
-                {{
-                category.description ||
-                'Discover amazing places and experiences.'
-                }}
+                {{ category.description || 'Discover amazing places and experiences.' }}
               </p>
             </div>
 
@@ -275,14 +266,9 @@
         </div>
 
         <ng-template #noCategories>
-          <p class="empty-message">
-            No categories are available right now.
-          </p>
+          <p class="empty-message">No categories are available right now.</p>
         </ng-template>
-
       </div>
     </section>
-
   </ng-container>
-
 </main>

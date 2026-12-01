@@ -10,6 +10,10 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 - RxJS remains the HTTP and async primitive; TanStack Query for Angular manages and caches homepage server data.
 - Admin pages are not migrated to these UI components.
 
+## Admin image uploads
+
+Image uploads send `file`, `folder`, and a normalized entity `slug` as multipart form data. The upload response's `data.s3Key` is saved in the existing image/icon field on the create or update request; `data.imageUrl` is kept for URL-based previews and display APIs.
+
 ## Development server
 
 To start a local development server, run:

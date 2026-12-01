@@ -32,7 +32,10 @@ import { TouristPlaceDetailService } from '../../../core/services/tourist-place-
 import { StateService } from '../../../core/services/state.services';
 import { CityService } from '../../../core/services/city.services';
 import { CategoryService } from '../../../core/services/category.service';
-import { MediaService } from '../../../core/services/media.service';
+import {
+  createMediaSlug,
+  MediaService
+} from '../../../core/services/media.service';
 import { MediaFolder } from '../../../shared/models/media-folder.model';
 
 import { AdminState } from '../../../features/admin/models/admin-state.model';
@@ -476,13 +479,20 @@ export class TouristPlaceManagementComponent implements OnInit, OnDestroy {
       return of(this.touristPlaceForm.get('imageUrl')?.value?.trim() || null);
     }
 
-    return this.mediaService.uploadImage(this.selectedImageFile, this.mediaFolder)
+    const formValue = this.touristPlaceForm.getRawValue();
+    const slug = createMediaSlug(formValue.slug || formValue.name);
+
+    return this.mediaService.uploadImage(
+      this.selectedImageFile,
+      this.mediaFolder,
+      slug
+    )
       .pipe(
         map(response => {
-          if (!response.success || !response.data?.url) {
+          if (!response.success || !response.data?.s3Key) {
             throw new Error(response.message || 'Image upload failed.');
           }
-          return response.data.url;
+          return response.data.s3Key;
         })
       );
   }

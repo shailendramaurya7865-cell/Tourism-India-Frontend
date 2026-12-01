@@ -30,7 +30,10 @@ import {
 import { StateService } from '../../../core/services/state.services';
 import { CityService } from '../../../core/services/city.services';
 import { CityDetailService } from '../../../core/services/city-detail.service';
-import { MediaService } from '../../../core/services/media.service';
+import {
+  createMediaSlug,
+  MediaService
+} from '../../../core/services/media.service';
 import { MediaFolder } from '../../../shared/models/media-folder.model';
 import { City } from '../../../core/models/city.model';
 
@@ -463,13 +466,20 @@ export class CityManagementComponent implements OnInit, OnDestroy {
       return of(this.cityForm.get('imageUrl')?.value?.trim() || null);
     }
 
-    return this.mediaService.uploadImage(this.selectedImageFile, this.mediaFolder)
+    const formValue = this.cityForm.getRawValue();
+    const slug = createMediaSlug(formValue.slug || formValue.name);
+
+    return this.mediaService.uploadImage(
+      this.selectedImageFile,
+      this.mediaFolder,
+      slug
+    )
       .pipe(
         map(response => {
-          if (!response.success || !response.data?.url) {
+          if (!response.success || !response.data?.s3Key) {
             throw new Error(response.message || 'Image upload failed.');
           }
-          return response.data.url;
+          return response.data.s3Key;
         })
       );
   }

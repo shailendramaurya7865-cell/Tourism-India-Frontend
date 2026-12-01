@@ -18,7 +18,10 @@ import {
 import { Observable, finalize, map, of, switchMap } from 'rxjs';
 
 import { StateService } from '../../../core/services/state.services';
-import { MediaService } from '../../../core/services/media.service';
+import {
+  createMediaSlug,
+  MediaService
+} from '../../../core/services/media.service';
 import { MediaFolder } from '../../../shared/models/media-folder.model';
 
 import {
@@ -237,13 +240,20 @@ export class StateManagementComponent implements OnInit, OnDestroy {
       return of(this.stateForm.get('imageUrl')?.value?.trim() || null);
     }
 
-    return this.mediaService.uploadImage(this.selectedImageFile, this.mediaFolder)
+    const formValue = this.stateForm.getRawValue();
+    const slug = createMediaSlug(formValue.slug || formValue.name);
+
+    return this.mediaService.uploadImage(
+      this.selectedImageFile,
+      this.mediaFolder,
+      slug
+    )
       .pipe(
         map(response => {
-          if (!response.success || !response.data?.url) {
+          if (!response.success || !response.data?.s3Key) {
             throw new Error(response.message || 'Image upload failed.');
           }
-          return response.data.url;
+          return response.data.s3Key;
         })
       );
   }

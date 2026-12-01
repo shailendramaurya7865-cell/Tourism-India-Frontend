@@ -4,7 +4,10 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { Observable, of, switchMap, map, finalize } from 'rxjs';
 import { CategoryService } from '../../../core/services/category.service';
-import { MediaService } from '../../../core/services/media.service';
+import {
+  createMediaSlug,
+  MediaService
+} from '../../../core/services/media.service';
 import { AdminCategory, AdminCategoryDetail, CategoryStats, CategoryRequest } from '../../../features/admin/models/admin-category.model';
 import { MediaFolder } from '../../../shared/models/media-folder.model';
 import { PageResponse } from '../../../shared/models/page-response.model';
@@ -475,14 +478,20 @@ export class CategoryManagementComponent implements OnInit, OnDestroy {
       return of(this.categoryForm.get('iconUrl')?.value?.trim() || null);
     }
 
-    return this.mediaService.uploadImage(this.selectedIconFile, this.mediaFolder)
+    const formValue = this.categoryForm.getRawValue();
+    const slug = createMediaSlug(formValue.slug || formValue.name);
+
+    return this.mediaService.uploadImage(
+      this.selectedIconFile,
+      this.mediaFolder,
+      slug
+    )
       .pipe(
         map(response => {
-          if (!response.success || !response.data?.url) {
+          if (!response.success || !response.data?.s3Key) {
             throw new Error(response.message || 'Image upload failed.');
           }
-
-          return response.data.url;
+          return response.data.s3Key;
         })
       );
   }

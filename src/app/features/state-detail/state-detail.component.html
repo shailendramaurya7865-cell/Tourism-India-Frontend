@@ -1,232 +1,148 @@
-<!-- Loading State -->
-<div class="status-container" *ngIf="loading">
-    <div class="loader"></div>
-    <p>Exploring this beautiful state...</p>
+<div class="status-container" *ngIf="loading" aria-live="polite">
+  <div class="loader"></div>
+  <p>Exploring this beautiful state...</p>
 </div>
 
-<!-- Error State -->
-<div class="status-container error-state" *ngIf="!loading && errorMessage">
-    <div class="status-icon">⚠️</div>
+<div class="status-container error-state" *ngIf="!loading && errorMessage" aria-live="polite">
+  <div class="status-icon" aria-hidden="true">!</div>
+  <h2>Something went wrong</h2>
+  <p>{{ errorMessage }}</p>
+  <button class="retry-button" type="button" (click)="retry()">Try again</button>
+</div>
 
-    <h2>Something went wrong</h2>
-    <p>{{ errorMessage }}</p>
-
-    <button class="retry-button" (click)="retry()">
-        Try Again
+<main class="state-detail-page" *ngIf="!loading && hasStateData && state">
+  <section class="state-hero">
+    <div
+      class="hero-image-track"
+      *ngIf="stateImages.length > 0"
+      [style.width.%]="stateImages.length * 100"
+      [style.transform]="'translateX(-' + (activeHeroImageIndex * 100) / stateImages.length + '%)'"
+    >
+      <img
+        *ngFor="let image of stateImages"
+        class="hero-image"
+        [style.flex]="'0 0 ' + 100 / stateImages.length + '%'"
+        [src]="resolveImageUrl(image.imageUrl)"
+        [alt]="state.name"
+      />
+    </div>
+    <div class="hero-overlay"></div>
+    <button
+      *ngIf="stateImages.length > 1"
+      class="hero-control hero-control-previous"
+      type="button"
+      aria-label="Previous state image"
+      (click)="changeHeroImage(-1)"
+    >
+      ‹
     </button>
-</div>
+    <button
+      *ngIf="stateImages.length > 1"
+      class="hero-control hero-control-next"
+      type="button"
+      aria-label="Next state image"
+      (click)="changeHeroImage(1)"
+    >
+      ›
+    </button>
 
-<!-- State Detail Content -->
-<ng-container *ngIf="!loading && hasStateData && state">
+    <div class="hero-content">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a routerLink="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a routerLink="/states">States</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ state.name }}</span>
+      </nav>
+      <span class="hero-label">Explore India</span>
+      <h1>{{ state.name }}</h1>
+      <p class="hero-tagline">{{ state.tagline }}</p>
+    </div>
+  </section>
 
-    <!-- Hero Section -->
-    <section class="state-hero">
+  <section class="section about-section" id="about-state">
+    <div class="section-heading">
+      <h2>About {{ state.name }}</h2>
+      <p>Get to know the history, culture, and character of this region.</p>
+    </div>
+    <p class="state-description">{{ state.description }}</p>
+  </section>
 
-        <img class="hero-image" [src]="state.imageUrl" [alt]="state.name" />
-
-        <div class="hero-overlay"></div>
-
-        <div class="hero-content">
-
-            <!-- Breadcrumb -->
-            <div class="breadcrumb">
-                <a routerLink="/">Home</a>
-                <span>/</span>
-                <a routerLink="/states">States</a>
-                <span>/</span>
-                <span>{{ state.name }}</span>
-            </div>
-
-            <span class="hero-label">EXPLORE INDIA</span>
-
-            <h1>{{ state.name }}</h1>
-
-            <p class="hero-tagline">
-                {{ state.tagline }}
-            </p>
-
-        </div>
-    </section>
-
-    <!-- About State -->
-    <section class="section about-section" id="about-state">
-
-        <div class="section-heading">
-            <h2>About {{ state.name }}</h2>
-        </div>
-
-        <div class="about-content">
-            <p class="state-description">
-                {{ state.description }}
-            </p>
-        </div>
-
-    </section>
-
-    <!-- Popular Cities -->
-    <section class="section cities-section" *ngIf="popularCities.length > 0">
-
-        <div class="section-header-row">
-
-            <div class="section-heading">
-                <span class="eyebrow">PLACES TO EXPLORE</span>
-
-                <h2>Popular Cities</h2>
-
-                <p class="section-subtitle">
-                    Discover the remarkable cities of {{ state.name }}.
-                </p>
-            </div>
-
-            <a class="view-all-link" [routerLink]="['/cities']" [queryParams]="{ stateId: state.id }">
-                View All <span>→</span>
-            </a>
-
-        </div>
-
-        <div class="city-grid">
-
-            <a class="city-card" *ngFor="let city of popularCities" [routerLink]="['/cities', city.slug]">
-
-                <div class="city-image-wrapper">
-
-                    <img class="city-image" [src]="city.imageUrl" [alt]="city.name" loading="lazy" />
-
-                    <div class="city-image-overlay"></div>
-
-                    <span class="city-explore-icon">↗</span>
-
-                    <div class="city-card-content">
-                        <span class="city-location">
-                            {{ state.name }}
-                        </span>
-
-                        <h3>{{ city.name }}</h3>
-                    </div>
-
-                </div>
-
-                <div class="city-description">
-                    <p>{{ city.cityDescription }}</p>
-
-                    <span class="card-arrow">
-                        Explore city →
-                    </span>
-                </div>
-
-            </a>
-
-        </div>
-
-    </section>
-
-    <!-- Empty Cities State -->
-    <section class="section empty-section" *ngIf="popularCities.length === 0">
+  <section class="section cities-section" *ngIf="popularCities.length > 0">
+    <div class="section-header-row">
+      <div class="section-heading">
         <h2>Popular Cities</h2>
-        <p>City information will be available soon.</p>
-    </section>
+        <p>Discover the remarkable cities of {{ state.name }}.</p>
+      </div>
+      <a class="view-all-link" [routerLink]="['/cities']" [queryParams]="{ stateId: state.id }">
+        View all
+      </a>
+    </div>
 
-    <!-- Top Tourist Places -->
-    <section class="section places-section" *ngIf="topTouristPlaces.length > 0">
-
-        <div class="section-header-row">
-
-            <div class="section-heading">
-                <span class="eyebrow">MUST-VISIT DESTINATIONS</span>
-
-                <h2>Top Tourist Places</h2>
-
-                <p class="section-subtitle">
-                    Discover the attractions you shouldn't miss in
-                    {{ state.name }}.
-                </p>
-            </div>
-
-            <a class="view-all-link" [routerLink]="['/tourist-places']" [queryParams]="{ stateId: state.id }">
-                View All <span>→</span>
-            </a>
-
+    <div class="city-grid">
+      <a class="city-card" *ngFor="let city of popularCities" [routerLink]="['/cities', city.id]">
+        <div class="city-image-wrapper">
+          <img
+            *ngIf="city.imageUrl"
+            class="city-image"
+            [src]="resolveImageUrl(city.imageUrl)"
+            [alt]="city.name"
+            loading="lazy"
+          />
+          <div class="city-image-overlay"></div>
+          <div class="city-card-content">
+            <span class="city-location">{{ getCityTagline(city) }}</span>
+            <h3>{{ city.name }}</h3>
+          </div>
         </div>
+      </a>
+    </div>
+  </section>
 
-        <div class="place-grid">
-
-            <article class="place-card" *ngFor="let place of topTouristPlaces">
-
-                <div class="place-image-wrapper">
-
-                    <img *ngIf="place.imageUrl" [src]="place.imageUrl" [alt]="place.title" loading="lazy" />
-
-                    <div *ngIf="!place.imageUrl" class="place-image-placeholder">
-                        <span>🏛️</span>
-                        <small>Discover this destination</small>
-                    </div>
-
-                    <span class="place-city-badge">
-                        {{ place.cityName }}
-                    </span>
-
-                </div>
-
-                <div class="place-card-body">
-
-                    <div class="place-rating" *ngIf="place.avgRating">
-                        <span class="star">★</span>
-
-                        <strong>
-                            {{ place.avgRating | number:'1.1-1' }}
-                        </strong>
-
-                        <span class="review-count">
-                            ({{ formatReviewCount(place.reviewCount ?? 0) }}
-                            reviews)
-                        </span>
-                    </div>
-
-                    <h3>{{ place.title }}</h3>
-
-                    <p class="place-location">
-                        <span>📍</span>
-                        {{ place.cityName }}, {{ place.stateName }}
-                    </p>
-
-                    <a class="place-explore-link" [routerLink]="['/tourist-places', place.slug]">
-                        Explore destination <span>→</span>
-                    </a>
-
-                </div>
-
-            </article>
-
-        </div>
-
-    </section>
-
-    <!-- Empty Tourist Places State -->
-    <section class="section empty-section" *ngIf="topTouristPlaces.length === 0">
+  <section class="section places-section" *ngIf="topTouristPlaces.length > 0">
+    <div class="section-header-row">
+      <div class="section-heading">
         <h2>Top Tourist Places</h2>
-        <p>Tourist attractions will be available soon.</p>
-    </section>
+        <p>Find the attractions you shouldn't miss in {{ state.name }}.</p>
+      </div>
+      <a
+        class="view-all-link"
+        [routerLink]="['/tourist-places']"
+        [queryParams]="{ stateId: state.id }"
+      >
+        View all
+      </a>
+    </div>
 
-    <!-- Bottom CTA -->
-    <section class="state-cta">
-
-        <div class="cta-content">
-            <span class="eyebrow">YOUR NEXT ADVENTURE</span>
-
-            <h2>Ready to explore {{ state.name }}?</h2>
-
-            <p>
-                Start discovering its cities, landmarks and unforgettable
-                experiences.
-            </p>
-
-            <a [routerLink]="['/cities']" [queryParams]="{ stateId: state.id }" class="cta-button">
-                Explore Cities <span>→</span>
-            </a>
+    <div class="place-grid">
+      <a
+        class="place-card"
+        *ngFor="let place of topTouristPlaces"
+        [routerLink]="['/tourist-places', place.id]"
+      >
+        <div class="place-image-wrapper">
+          <img
+            *ngIf="hasTouristPlaceImage(place.imageUrl)"
+            [src]="resolveImageUrl(place.imageUrl)"
+            [alt]="place.title"
+            loading="lazy"
+          />
+          <div
+            *ngIf="!hasTouristPlaceImage(place.imageUrl)"
+            class="place-image-placeholder"
+            aria-hidden="true"
+          >
+            <span>✦</span>
+          </div>
+          <span class="place-city-badge">{{ place.slug || place.cityName || state.name }}</span>
+          <h3 class="place-title">{{ place.title }}</h3>
+          <span class="place-rating" *ngIf="place.avgRating">
+            <span aria-hidden="true">★</span>
+            {{ place.avgRating | number: '1.1-1' }}
+            <span class="review-count">({{ formatReviewCount(place.reviewCount) }})</span>
+          </span>
         </div>
-
-        <div class="cta-decoration">✦</div>
-
-    </section>
-
-</ng-container>
+      </a>
+    </div>
+  </section>
+</main>
